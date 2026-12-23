@@ -12,8 +12,6 @@ import (
 type Totals struct {
 	Cats    int64 `json:"cats"`
 	Playing int64 `json:"playing"`
-	Broke   int64 `json:"broke"`
-	Owners  int64 `json:"owners"`
 	Plays   int64 `json:"plays"`
 	Staked  int64 `json:"staked"`
 	Won     int64 `json:"won"`
@@ -22,8 +20,8 @@ type Totals struct {
 
 func (s *Store) Totals(ctx context.Context, now int64) (t Totals, err error) {
 	err = s.db.QueryRowContext(ctx, `SELECT count(*) FILTER (WHERE status <> 'retired'), count(*) FILTER (WHERE status = 'playing'),
-		count(*) FILTER (WHERE status = 'broke'), count(DISTINCT owner), ifnull(sum(plays), 0), ifnull(sum(staked), 0), ifnull(sum(won), 0) FROM cats`).
-		Scan(&t.Cats, &t.Playing, &t.Broke, &t.Owners, &t.Plays, &t.Staked, &t.Won)
+		ifnull(sum(plays), 0), ifnull(sum(staked), 0), ifnull(sum(won), 0) FROM cats`).
+		Scan(&t.Cats, &t.Playing, &t.Plays, &t.Staked, &t.Won)
 	if err != nil {
 		return t, err
 	}
@@ -231,7 +229,6 @@ func (s *Store) Race(ctx context.Context, since, now int64, runners int) ([]Runn
 type Draw struct {
 	Period uint32 `json:"period"`
 	Number int64  `json:"number"`
-	At     int64  `json:"at"`
 	Cats   int64  `json:"cats"`
 	Staked int64  `json:"staked"`
 	Won    int64  `json:"won"`
@@ -267,9 +264,9 @@ func (s *Store) Game(ctx context.Context, game string, now int64) (g GameStats, 
 		return g, err
 	}
 	g.Draws, err = collect(ctx, s.db, func(row row, d *Draw) error {
-		return row.Scan(&d.Period, &d.Number, &d.At, &d.Cats, &d.Staked, &d.Won)
-	}, `SELECT period, drawn, max(settled_at), count(DISTINCT cat_id), sum(stake), sum(payout) FROM
-		(SELECT * FROM plays WHERE settled_at > 0 AND game = ? ORDER BY settled_at DESC LIMIT 2000) GROUP BY period, drawn ORDER BY 3 DESC LIMIT 20`, game)
+		return row.Scan(&d.Period, &d.Number, &d.Cats, &d.Staked, &d.Won)
+	}, `SELECT period, drawn, count(DISTINCT cat_id), sum(stake), sum(payout) FROM
+		(SELECT * FROM plays WHERE settled_at > 0 AND game = ? ORDER BY settled_at DESC LIMIT 2000) GROUP BY period, drawn ORDER BY max(settled_at) DESC LIMIT 20`, game)
 	if err != nil {
 		return g, err
 	}
@@ -315,11 +312,10 @@ func (s *Store) EndSession(ctx context.Context, token []byte) error {
 	return err
 }
 
-// CountCats counts an owner's cats, and those made since a time.
-func (s *Store) CountCats(ctx context.Context, owner string, since int64) (all, recent int, err error) {
-	err = s.db.QueryRowContext(ctx, "SELECT count(*) FILTER (WHERE status <> 'retired'), count(*) FILTER (WHERE created_at >= ?) FROM cats WHERE owner = ?", since, owner).
-		Scan(&all, &recent)
-	return all, recent, err
+// CountCats counts the cats an owner made since a time.
+func (s *Store) CountCats(ctx context.Context, owner string, since int64) (n int, err error) {
+	err = s.db.QueryRowContext(ctx, "SELECT count(*) FROM cats WHERE owner = ? AND created_at >= ?", owner, since).Scan(&n)
+	return n, err
 }
 
 // Texts counts the texts an owner, and everyone, had read since a time.

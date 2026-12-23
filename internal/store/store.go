@@ -347,13 +347,10 @@ func (s *Store) plays(ctx context.Context, where string, args ...any) ([]Play, e
 }
 
 // Plays lists plays, the newest first. Zero values leave a filter out.
-func (s *Store) Plays(ctx context.Context, cat int64, game string, before int64, limit int) ([]Play, error) {
+func (s *Store) Plays(ctx context.Context, cat, before int64, limit int) ([]Play, error) {
 	where, args := "WHERE true", []any{}
 	if cat != 0 {
 		where, args = where+" AND p.cat_id = ?", append(args, cat)
-	}
-	if game != "" {
-		where, args = where+" AND p.game = ?", append(args, game)
 	}
 	if before != 0 {
 		where, args = where+" AND p.id < ?", append(args, before)

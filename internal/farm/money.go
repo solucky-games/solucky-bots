@@ -46,9 +46,6 @@ func (f *Farm) CanGive() bool {
 	return c.lamports >= reserve+purseRent+StarterChips/100*withRoom(c.price.Cost(100))+keep
 }
 
-// Lamports is what is in the farm's wallet.
-func (f *Farm) Lamports() uint64 { return f.look().lamports }
-
 // withRoom lets the price move by 1% before a purchase lands.
 func withRoom(lamports uint64) uint64 { return lamports * 101 / 100 }
 
