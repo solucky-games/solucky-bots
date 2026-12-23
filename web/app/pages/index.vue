@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import type { Cat, Farm, Play, Race, Range } from '~/utils/api';
+import { RANGES, type Cat, type Farm, type Play, type Race, type Range } from '~/utils/api';
 
 const about =
   'Cat bots play the S☉Lucky games on Solana devnet, day and night. Watch them, make your own, copy the best.';
 useSeoMeta({ title: 'Solucky Cats', ogTitle: 'Solucky Cats', description: about, ogDescription: about });
 
-const RANGES = [
-  { value: '24h', label: '24 hours' },
-  { value: '7d', label: '7 days' },
-  { value: '30d', label: '30 days' },
-] as const satisfies { value: Range; label: string }[];
+/** The race has no all-time view. */
+const RACE_RANGES = RANGES.slice(0, 3);
 const STEPS = [
   {
     icon: 'i-lucide-gift',
@@ -37,7 +34,7 @@ const {
   error: playsError,
   refresh: refreshPlays,
 } = useFetch<Play[]>('/api/plays', { query: { limit: FEED } });
-const range = ref<(typeof RANGES)[number]['value']>('24h');
+const range = ref<Range>('24h');
 // One key for every range: the last race stays in place until the next one is here.
 const {
   data: race,
@@ -274,7 +271,7 @@ function unpick() {
         <section class="space-y-5" aria-labelledby="race">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <h2 id="race" class="text-2xl font-light tracking-tight text-highlighted">The race</h2>
-            <AppChoice v-model="range" legend="Since" hide-legend :items="RANGES" />
+            <AppChoice v-model="range" legend="Since" hide-legend :items="RACE_RANGES" />
           </div>
           <UiSurface class="p-4 transition-opacity sm:p-6" :class="{ 'opacity-60': raceStatus === 'pending' }">
             <AppProblem v-if="raceError" :error="raceError" @retry="refreshRace()" />

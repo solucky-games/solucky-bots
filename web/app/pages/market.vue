@@ -1,17 +1,11 @@
 <script setup lang="ts">
-import { GAMES, RISKS, type Farm, type Game, type Market, type Range, type Risk } from '~/utils/api';
+import { GAMES, RANGES, RISKS, type Farm, type Game, type Market, type Risk } from '~/utils/api';
 
 useSeoMeta({
   title: 'The cat show · Solucky Cats',
   description: 'The best cats of the farm, ranked by what their chips brought back. Copy the one you like.',
 });
 
-const RANGES = [
-  { value: '24h', label: '24 hours' },
-  { value: '7d', label: '7 days' },
-  { value: '30d', label: '30 days' },
-  { value: 'all', label: 'All time' },
-] as const satisfies { value: Range; label: string }[];
 const SORTS = [
   { value: 'return', label: 'Return' },
   { value: 'profit', label: 'Profit' },
@@ -127,7 +121,12 @@ const PRIZES = ['Best in show', 'Runner-up', 'Third place'];
       <template v-else>
         <section class="stage rise" style="--rise: 2" aria-label="The podium">
           <ol class="podium">
-            <li v-for="({ cat, back, stats }, i) in rows.slice(0, 3)" :key="cat.id" class="place" :class="`place-${i + 1}`">
+            <li
+              v-for="({ cat, back, stats }, i) in rows.slice(0, 3)"
+              :key="cat.id"
+              class="place"
+              :class="`place-${i + 1}`"
+            >
               <NuxtLink :to="`/cats/${cat.id}`" class="flex flex-col items-center outline-none">
                 <CatPortrait :cat="cat" :size="i ? 170 : 230" :mood="i ? 'idle' : 'happy'" class="star" />
                 <span class="plinth">
@@ -154,8 +153,8 @@ const PRIZES = ['Best in show', 'Runner-up', 'Third place'];
             <h2 class="text-2xl font-light tracking-tight text-highlighted">Every ranked cat</h2>
             <p class="flex gap-2 text-sm text-pretty text-muted">
               <UIcon name="i-lucide-scale" class="mt-0.5 size-4 shrink-0 text-secondary" />
-              A cat needs {{ farm?.minPlays ?? 'enough' }} settled plays to rank. The house has the edge, and past wins do
-              not predict future ones.
+              A cat needs {{ farm?.minPlays ?? 'enough' }} settled plays to rank. The house has the edge, and past wins
+              do not predict future ones.
             </p>
           </div>
 
@@ -196,7 +195,9 @@ const PRIZES = ['Best in show', 'Runner-up', 'Third place'];
                   >
                     <CatPortrait :cat="cat" :size="60" :mood="moodOf(cat)" />
                     <span class="min-w-0 space-y-1">
-                      <span class="block truncate text-base text-highlighted group-hover:text-primary">{{ cat.name }}</span>
+                      <span class="block truncate text-base text-highlighted group-hover:text-primary">{{
+                        cat.name
+                      }}</span>
                       <CatRisk :risk="cat.risk" />
                     </span>
                   </NuxtLink>
@@ -304,8 +305,18 @@ const PRIZES = ['Best in show', 'Runner-up', 'Third place'];
   z-index: -1;
   background:
     conic-gradient(from 165deg at 50% -6rem, transparent, var(--ui-secondary) 7deg 23deg, transparent 30deg),
-    conic-gradient(from 165deg at max(16.6%, 50% - 17rem) -6rem, transparent, var(--ui-tertiary) 7deg 23deg, transparent 30deg),
-    conic-gradient(from 165deg at min(83.4%, 50% + 17rem) -6rem, transparent, var(--ui-primary) 7deg 23deg, transparent 30deg);
+    conic-gradient(
+      from 165deg at max(16.6%, 50% - 17rem) -6rem,
+      transparent,
+      var(--ui-tertiary) 7deg 23deg,
+      transparent 30deg
+    ),
+    conic-gradient(
+      from 165deg at min(83.4%, 50% + 17rem) -6rem,
+      transparent,
+      var(--ui-primary) 7deg 23deg,
+      transparent 30deg
+    );
   mask: linear-gradient(rgb(0 0 0 / 0.4), transparent 75%);
 }
 

@@ -1271,18 +1271,6 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-.say::after {
-  content: '';
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 50%;
-  width: 0.9rem;
-  height: 0.6rem;
-  translate: -50%;
-  background: inherit;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
 /* What a win paid, rising out of the cat. */
 .float {
   position: absolute;

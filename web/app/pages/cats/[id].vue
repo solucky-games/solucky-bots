@@ -1,15 +1,9 @@
 <script setup lang="ts">
-import type { CatPage, Farm, History, Play, Range } from '~/utils/api';
+import { RANGES, type CatPage, type Farm, type History, type Play, type Range } from '~/utils/api';
 
 /** A cat's own page: the cat, its numbers, its chips over time, how it plays, and every play. */
 definePageMeta({ validate: ({ params }) => /^\d+$/.test(String(params.id)) });
 
-const RANGES = [
-  { value: '24h', label: '24 hours' },
-  { value: '7d', label: '7 days' },
-  { value: '30d', label: '30 days' },
-  { value: 'all', label: 'All time' },
-] as const satisfies { value: Range; label: string }[];
 /** How many plays each page of the history has. */
 const PAGE = 20;
 
@@ -113,14 +107,7 @@ let clock: ReturnType<typeof setInterval>;
 onMounted(() => (clock = setInterval(() => (now.value = Date.now() / 1000), 30_000)));
 onBeforeUnmount(() => clearInterval(clock));
 
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(cat.value!.address);
-    toast.add({ title: 'Address copied', icon: 'i-lucide-check', color: 'success', duration: 2_000 });
-  } catch {
-    toast.add({ title: 'Your browser did not let us copy it', description: cat.value!.address, color: 'warning' });
-  }
-}
+const copy = useCopy();
 </script>
 
 <template>
@@ -186,7 +173,7 @@ async function copy() {
                 variant="ghost"
                 size="xs"
                 aria-label="Copy its address"
-                @click="copy"
+                @click="copy(cat.address)"
               />
               <a
                 :href="explorer('address', cat.address, farm?.cluster)"

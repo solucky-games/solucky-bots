@@ -6,13 +6,11 @@ export default defineNuxtConfig({
   ssr: false,
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
-  // Lets a second `nuxt dev` or a test build run beside the first one.
-  ...(process.env.NUXT_BUILD_DIR && { buildDir: process.env.NUXT_BUILD_DIR }),
 
   app: {
     head: {
       title: 'Solucky Cats',
-      htmlAttrs: { lang: 'en', 'data-theme': 'neon' },
+      htmlAttrs: { lang: 'en' },
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [
         {

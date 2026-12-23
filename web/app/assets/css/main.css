@@ -30,7 +30,7 @@
  * them into the same box-shadow as rings (focus rings still show), and
  * tailwind-merge sees them as shadows (they replace a component's own).
  *   --neu-xs … --neu-lg   raised, from a chip to a hero panel
- *   --neu-in-sm … --neu-in-lg   sunken: wells, tracks, inputs, pressed keys
+ *   --neu-in-sm, --neu-in   sunken: wells, tracks, inputs, pressed keys
  *   --neu-accent, --neu-hero   raised, with the red or the jade pooling under it
  */
 /*
@@ -42,66 +42,8 @@
   --ui-radius: 0.1875rem;
 }
 
-/* Classic, by day: a cool porcelain. */
-:root,
-[data-theme='classic'] {
-  --ui-bg: oklch(93.6% 0.007 265);
-  --ui-bg-muted: oklch(92% 0.008 265);
-  --ui-bg-elevated: oklch(90.6% 0.009 265);
-  --ui-bg-accented: oklch(87.5% 0.011 265);
-  --ui-border: oklch(87.5% 0.011 265);
-  --ui-border-muted: oklch(90% 0.009 265);
-  --ui-border-accented: oklch(82% 0.014 265);
-  /* Darker shades on the grey page, so colored and muted text pass WCAG AA. */
-  --ui-primary: var(--ui-color-primary-600);
-  --ui-secondary: var(--ui-color-secondary-700);
-  --ui-tertiary: var(--ui-color-tertiary-700);
-  --ui-warning: var(--ui-color-warning-700);
-  --ui-success: var(--ui-color-success-700);
-  --ui-text-muted: var(--ui-color-neutral-600);
-  --ui-text-dimmed: var(--ui-color-neutral-500);
-
-  --neu-hi: oklch(100% 0 0 / 0.95);
-  --neu-lo: oklch(78% 0.02 265 / 0.75);
-  --neu-rim: oklch(100% 0 0 / 0.7);
-
-  /* The lucky cat's red, warming to the gold of its coin. */
-  --lucky-from: var(--color-red-600);
-  --lucky-to: var(--color-orange-600);
-  --lucky-gold: var(--color-amber-400);
-}
-
-/* Classic, by night: a graphite with a cold cast. */
-.dark,
-.dark [data-theme='classic'] {
-  --ui-bg: oklch(23.5% 0.011 265);
-  --ui-bg-muted: oklch(25.5% 0.012 265);
-  --ui-bg-elevated: oklch(27.5% 0.013 265);
-  --ui-bg-accented: oklch(32% 0.015 265);
-  --ui-border: oklch(30% 0.013 265);
-  --ui-border-muted: oklch(27.5% 0.012 265);
-  --ui-border-accented: oklch(37% 0.016 265);
-  --ui-primary: var(--ui-color-primary-400);
-  --ui-secondary: var(--ui-color-secondary-400);
-  --ui-tertiary: var(--ui-color-tertiary-400);
-  --ui-warning: var(--ui-color-warning-400);
-  --ui-success: var(--ui-color-success-400);
-  --ui-text-muted: var(--ui-color-neutral-400);
-  --ui-text-dimmed: var(--ui-color-neutral-500);
-
-  --neu-hi: oklch(31% 0.014 265 / 0.85);
-  --neu-lo: oklch(13% 0.01 265 / 0.9);
-  --neu-rim: oklch(100% 0 0 / 0.045);
-}
-
-/*
- * The themes (THEMES in utils/themes.ts), each with its day and its night:
- * the <html> carries the one in use as `data-theme`, and the settings'
- * swatches carry theirs, so each shows its own colors. Classic is the base
- * above. Each mode sets the same properties; the brand gradient stays the
- * same day and night.
- */
-[data-theme='neon'] {
+/* By day; the brand gradient stays the same by night. */
+:root {
   --ui-bg: oklch(95% 0.018 300);
   --ui-bg-muted: oklch(93% 0.022 300);
   --ui-bg-elevated: oklch(91% 0.025 300);
@@ -112,6 +54,9 @@
   --ui-primary: oklch(54% 0.25 352);
   --ui-secondary: oklch(55% 0.12 75);
   --ui-tertiary: oklch(50% 0.11 215);
+  /* Darker shades on the pale page, so colored text passes WCAG AA. */
+  --ui-warning: var(--ui-color-warning-700);
+  --ui-success: var(--ui-color-success-700);
   --ui-text-dimmed: oklch(57% 0.04 300);
   --ui-text-muted: oklch(46% 0.048 300);
   --ui-text-toned: oklch(37% 0.048 300);
@@ -126,8 +71,8 @@
   --lucky-gold: oklch(80% 0.16 85);
 }
 
-.dark[data-theme='neon'],
-.dark [data-theme='neon'] {
+/* By night. */
+.dark {
   --ui-bg: oklch(19% 0.045 295);
   --ui-bg-muted: oklch(21.5% 0.05 295);
   --ui-bg-elevated: oklch(24.5% 0.054 295);
@@ -138,6 +83,8 @@
   --ui-primary: oklch(71% 0.24 352);
   --ui-secondary: oklch(86% 0.16 92);
   --ui-tertiary: oklch(81% 0.14 205);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-success: var(--ui-color-success-400);
   --ui-text-dimmed: oklch(58% 0.05 295);
   --ui-text-muted: oklch(73% 0.05 295);
   --ui-text-toned: oklch(85% 0.035 295);
@@ -156,7 +103,6 @@
   --neu-lg: -14px -14px 34px var(--neu-hi), 16px 16px 40px var(--neu-lo), inset 1px 1px 0 var(--neu-rim);
   --neu-in-sm: inset 2px 2px 5px var(--neu-lo), inset -2px -2px 5px var(--neu-hi);
   --neu-in: inset 4px 4px 10px var(--neu-lo), inset -4px -4px 10px var(--neu-hi);
-  --neu-in-lg: inset 8px 8px 18px var(--neu-lo), inset -8px -8px 18px var(--neu-hi);
   /* The accent call to action: raised, with its color pooling under it. */
   --neu-accent:
     -4px -4px 10px var(--neu-hi), 0 10px 24px -8px color-mix(in oklab, var(--ui-primary) 70%, transparent),
@@ -174,7 +120,7 @@ html {
   color: var(--ui-text-highlighted);
 }
 
-/* The S☉Lucky gradient, in the theme's colors (Classic: the lucky cat's red, warming to the gold of its coin). */
+/* The S☉Lucky gradient. */
 @utility text-lucky {
   background-image: linear-gradient(90deg, var(--lucky-from), var(--lucky-gold));
   background-clip: text;
@@ -183,12 +129,6 @@ html {
 
 @utility bg-lucky {
   background-image: linear-gradient(120deg, var(--lucky-from), var(--lucky-to));
-}
-
-/* All the way to the coin's gold, for the header's way back to the games; the shadow keeps white words legible on the gold. */
-@utility bg-lucky-gold {
-  background-image: linear-gradient(120deg, var(--lucky-from), var(--lucky-gold));
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
 }
 
 /*
@@ -284,32 +224,6 @@ html {
 }
 
 /*
- * Scroll-driven entrances, where the browser supports them (elsewhere the
- * content simply stands still): `reveal` rises into place as it comes into
- * view; `reveal-stagger` does the same for each child, offset by its `--i`.
- */
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal,
-    .reveal-stagger > * {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-    .reveal-stagger > * {
-      animation-range: entry calc(var(--i, 0) * 6%) entry calc(50% + var(--i, 0) * 6%);
-    }
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-}
-
-/*
  * Arrivals on page load, in the order of `--rise` (0, 1, 2…): what the page
  * says first lands first. Only with motion allowed, so nothing waits on a
  * delay when animations are cut short.
@@ -326,6 +240,42 @@ html {
     opacity: 0;
     transform: translateY(1rem);
   }
+}
+
+/* A chart's marker, ringed with the page; each chart sets its size. */
+.dot {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  outline: 2px solid var(--ui-bg);
+}
+
+/* A chart draws itself in, once: what covers it withdraws to the right. Each chart sets its inset. */
+.curtain {
+  position: absolute;
+  background: var(--ui-bg);
+  transform-origin: right;
+  animation: draw 1.4s var(--ease-out-expo) both;
+  pointer-events: none;
+}
+
+@keyframes draw {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* The tail under what a cat says (CatStage, FarmScene): a triangle in the bubble's own background. */
+.say::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  width: 0.9rem;
+  height: 0.6rem;
+  translate: -50%;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 /* A heading's word longer than a phone is wide (German has them) breaks rather than widening the page. */
