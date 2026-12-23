@@ -1,0 +1,399 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* A soft breath, for the dots that say something is live. */
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+
+  /* Motion: a long, soft landing for things arriving; a little overshoot for things that snap into place. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+/*
+ * Soft UI. Every surface is the page itself, pushed out of it or pressed into
+ * it: a light falls from the top left, so a raised surface catches it on that
+ * edge and casts its shadow to the bottom right, and a sunken one the other
+ * way round. The accents are used sparingly: the red marks what matters,
+ * the gold what is read, and the jade what is lit (lights, rims, edges).
+ *
+ * The shadows are custom properties, used as `shadow-(--neu)`: Tailwind folds
+ * them into the same box-shadow as rings (focus rings still show), and
+ * tailwind-merge sees them as shadows (they replace a component's own).
+ *   --neu-xs … --neu-lg   raised, from a chip to a hero panel
+ *   --neu-in-sm … --neu-in-lg   sunken: wells, tracks, inputs, pressed keys
+ *   --neu-accent, --neu-hero   raised, with the red or the jade pooling under it
+ */
+/*
+ * Corners a little round: Nuxt UI derives every `rounded-*` from this (lg
+ * twice it, xl three times, 2xl four, 3xl six). Panels are 12px round,
+ * buttons 9px; only what is round by nature (dials, balls, dots) is a circle.
+ */
+:root {
+  --ui-radius: 0.1875rem;
+}
+
+/* Classic, by day: a cool porcelain. */
+:root,
+[data-theme='classic'] {
+  --ui-bg: oklch(93.6% 0.007 265);
+  --ui-bg-muted: oklch(92% 0.008 265);
+  --ui-bg-elevated: oklch(90.6% 0.009 265);
+  --ui-bg-accented: oklch(87.5% 0.011 265);
+  --ui-border: oklch(87.5% 0.011 265);
+  --ui-border-muted: oklch(90% 0.009 265);
+  --ui-border-accented: oklch(82% 0.014 265);
+  /* Darker shades on the grey page, so colored and muted text pass WCAG AA. */
+  --ui-primary: var(--ui-color-primary-600);
+  --ui-secondary: var(--ui-color-secondary-700);
+  --ui-tertiary: var(--ui-color-tertiary-700);
+  --ui-warning: var(--ui-color-warning-700);
+  --ui-success: var(--ui-color-success-700);
+  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+
+  --neu-hi: oklch(100% 0 0 / 0.95);
+  --neu-lo: oklch(78% 0.02 265 / 0.75);
+  --neu-rim: oklch(100% 0 0 / 0.7);
+
+  /* The lucky cat's red, warming to the gold of its coin. */
+  --lucky-from: var(--color-red-600);
+  --lucky-to: var(--color-orange-600);
+  --lucky-gold: var(--color-amber-400);
+}
+
+/* Classic, by night: a graphite with a cold cast. */
+.dark,
+.dark [data-theme='classic'] {
+  --ui-bg: oklch(23.5% 0.011 265);
+  --ui-bg-muted: oklch(25.5% 0.012 265);
+  --ui-bg-elevated: oklch(27.5% 0.013 265);
+  --ui-bg-accented: oklch(32% 0.015 265);
+  --ui-border: oklch(30% 0.013 265);
+  --ui-border-muted: oklch(27.5% 0.012 265);
+  --ui-border-accented: oklch(37% 0.016 265);
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-secondary: var(--ui-color-secondary-400);
+  --ui-tertiary: var(--ui-color-tertiary-400);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-success: var(--ui-color-success-400);
+  --ui-text-muted: var(--ui-color-neutral-400);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+
+  --neu-hi: oklch(31% 0.014 265 / 0.85);
+  --neu-lo: oklch(13% 0.01 265 / 0.9);
+  --neu-rim: oklch(100% 0 0 / 0.045);
+}
+
+/*
+ * The themes (THEMES in utils/themes.ts), each with its day and its night:
+ * the <html> carries the one in use as `data-theme`, and the settings'
+ * swatches carry theirs, so each shows its own colors. Classic is the base
+ * above. Each mode sets the same properties; the brand gradient stays the
+ * same day and night.
+ */
+[data-theme='neon'] {
+  --ui-bg: oklch(95% 0.018 300);
+  --ui-bg-muted: oklch(93% 0.022 300);
+  --ui-bg-elevated: oklch(91% 0.025 300);
+  --ui-bg-accented: oklch(87.5% 0.032 300);
+  --ui-border: oklch(87.5% 0.03 300);
+  --ui-border-muted: oklch(90.5% 0.025 300);
+  --ui-border-accented: oklch(81% 0.038 300);
+  --ui-primary: oklch(54% 0.25 352);
+  --ui-secondary: oklch(55% 0.12 75);
+  --ui-tertiary: oklch(50% 0.11 215);
+  --ui-text-dimmed: oklch(57% 0.04 300);
+  --ui-text-muted: oklch(46% 0.048 300);
+  --ui-text-toned: oklch(37% 0.048 300);
+  --ui-text: oklch(29% 0.048 300);
+  --ui-text-highlighted: oklch(17% 0.048 300);
+  --ui-text-inverted: oklch(99.5% 0 0);
+  --neu-hi: oklch(100% 0 0 / 0.95);
+  --neu-lo: oklch(74% 0.07 300 / 0.7);
+  --neu-rim: oklch(100% 0 0 / 0.8);
+  --lucky-from: oklch(60% 0.26 355);
+  --lucky-to: oklch(55% 0.25 305);
+  --lucky-gold: oklch(80% 0.16 85);
+}
+
+.dark[data-theme='neon'],
+.dark [data-theme='neon'] {
+  --ui-bg: oklch(19% 0.045 295);
+  --ui-bg-muted: oklch(21.5% 0.05 295);
+  --ui-bg-elevated: oklch(24.5% 0.054 295);
+  --ui-bg-accented: oklch(30% 0.061 295);
+  --ui-border: oklch(29% 0.054 295);
+  --ui-border-muted: oklch(25% 0.05 295);
+  --ui-border-accented: oklch(38% 0.068 295);
+  --ui-primary: oklch(71% 0.24 352);
+  --ui-secondary: oklch(86% 0.16 92);
+  --ui-tertiary: oklch(81% 0.14 205);
+  --ui-text-dimmed: oklch(58% 0.05 295);
+  --ui-text-muted: oklch(73% 0.05 295);
+  --ui-text-toned: oklch(85% 0.035 295);
+  --ui-text: oklch(92% 0.023 295);
+  --ui-text-highlighted: oklch(99% 0.01 295);
+  --ui-text-inverted: oklch(15% 0.05 295);
+  --neu-hi: oklch(30% 0.075 295 / 0.9);
+  --neu-lo: oklch(7% 0.04 295 / 0.95);
+  --neu-rim: oklch(100% 0 0 / 0.09);
+}
+
+:root {
+  --neu-xs: -2px -2px 5px var(--neu-hi), 2px 2px 6px var(--neu-lo);
+  --neu-sm: -4px -4px 10px var(--neu-hi), 4px 4px 10px var(--neu-lo), inset 1px 1px 0 var(--neu-rim);
+  --neu: -8px -8px 20px var(--neu-hi), 8px 8px 22px var(--neu-lo), inset 1px 1px 0 var(--neu-rim);
+  --neu-lg: -14px -14px 34px var(--neu-hi), 16px 16px 40px var(--neu-lo), inset 1px 1px 0 var(--neu-rim);
+  --neu-in-sm: inset 2px 2px 5px var(--neu-lo), inset -2px -2px 5px var(--neu-hi);
+  --neu-in: inset 4px 4px 10px var(--neu-lo), inset -4px -4px 10px var(--neu-hi);
+  --neu-in-lg: inset 8px 8px 18px var(--neu-lo), inset -8px -8px 18px var(--neu-hi);
+  /* The accent call to action: raised, with its color pooling under it. */
+  --neu-accent:
+    -4px -4px 10px var(--neu-hi), 0 10px 24px -8px color-mix(in oklab, var(--ui-primary) 70%, transparent),
+    inset 1px 1px 0 color-mix(in oklab, white 30%, transparent);
+  /* The panel the eye lands on: the highest, with a jade light pooling under it. */
+  --neu-hero: var(--neu-lg), 0 30px 50px -30px color-mix(in oklab, var(--ui-tertiary) 60%, transparent);
+}
+
+html {
+  scrollbar-color: color-mix(in oklab, var(--ui-text-muted) 40%, transparent) transparent;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--ui-primary) 30%, transparent);
+  color: var(--ui-text-highlighted);
+}
+
+/* The S☉Lucky gradient, in the theme's colors (Classic: the lucky cat's red, warming to the gold of its coin). */
+@utility text-lucky {
+  background-image: linear-gradient(90deg, var(--lucky-from), var(--lucky-gold));
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-lucky {
+  background-image: linear-gradient(120deg, var(--lucky-from), var(--lucky-to));
+}
+
+/* All the way to the coin's gold, for the header's way back to the games; the shadow keeps white words legible on the gold. */
+@utility bg-lucky-gold {
+  background-image: linear-gradient(120deg, var(--lucky-from), var(--lucky-gold));
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/*
+ * A hairline around a raised, positioned surface: gold on the edge that
+ * catches the light, jade on the one in the shade, nothing in between.
+ */
+@utility rim-lucky {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--ui-secondary) 70%, transparent),
+      transparent 32%,
+      transparent 62%,
+      color-mix(in oklab, var(--ui-tertiary) 80%, transparent)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+/* A hairline under a positioned bar (the header): red, gold and jade, fading out at both ends. */
+@utility line-lucky {
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background-image: linear-gradient(90deg, var(--ui-primary), var(--ui-secondary), var(--ui-tertiary));
+    mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+/* Small uppercase labels, set like an instrument's readout. */
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+}
+
+/* Big readouts: thin, wide and in step, like a display. */
+@utility readout {
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ui-text-highlighted);
+}
+
+/* A status light: a dot of color with a soft halo. */
+@utility led-dot {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/*
+ * A gauge sunk into the surface, its fill a pill of the accent: set `--p`
+ * (0 to 1) on the element and put an `<i>` inside.
+ */
+@utility gauge {
+  --c: var(--ui-primary);
+  position: relative;
+  height: 0.5rem;
+  border-radius: 9999px;
+  box-shadow: var(--neu-in-sm);
+
+  & > i {
+    position: absolute;
+    inset-block: 0.125rem;
+    inset-inline-start: 0.125rem;
+    width: max(0.25rem, calc(var(--p, 0) * (100% - 0.25rem)));
+    border-radius: inherit;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--c) 55%, transparent), var(--c));
+    box-shadow: 0 0 10px -2px var(--c);
+    transition: width 1s linear;
+  }
+}
+
+/*
+ * Scroll-driven entrances, where the browser supports them (elsewhere the
+ * content simply stands still): `reveal` rises into place as it comes into
+ * view; `reveal-stagger` does the same for each child, offset by its `--i`.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-stagger > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .reveal-stagger > * {
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(50% + var(--i, 0) * 6%);
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/*
+ * Arrivals on page load, in the order of `--rise` (0, 1, 2…): what the page
+ * says first lands first. Only with motion allowed, so nothing waits on a
+ * delay when animations are cut short.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s var(--ease-out-expo) both;
+    animation-delay: calc(var(--rise, 0) * 80ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* A heading's word longer than a phone is wide (German has them) breaks rather than widening the page. */
+:where(h1, h2, h3) {
+  overflow-wrap: break-word;
+}
+
+/* Anchored sections stop below the sticky header (the router reads this too); on a short screen it scrolls away (AppHeader). */
+html {
+  scroll-padding-top: calc(var(--ui-header-height) + 0.5rem);
+}
+
+/*
+ * Phones and tablets. The page runs edge to edge (viewport-fit=cover in
+ * nuxt.config), so in landscape it keeps clear of the notch and the rounded
+ * corners: the insets are physical sides, whatever the reading direction.
+ * Every control shows its own press, so the browser's grey tap flash goes,
+ * and a tap is a tap: quick taps on the keypad never zoom the page. A
+ * rotated phone keeps its text size.
+ */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+:where(a, button, input, select, textarea, label, summary, [role='button'], [role='tab'], [role='switch']) {
+  touch-action: manipulation;
+}
+
+/*
+ * Page changes cross-fade (Nuxt's view transitions): the old page dims away
+ * quickly, the new one settles in. The header is the same on both sides, so
+ * only the content seems to move. The dock's game pill glides from one
+ * game to the next.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-out 0.18s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.36s var(--ease-out-expo) both;
+  }
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
