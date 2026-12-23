@@ -7,7 +7,7 @@
     "build": "nuxt generate",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run",
+    "test": "TZ=Europe/Madrid vitest run",
     "format": "prettier --write ."
   },
   "dependencies": {

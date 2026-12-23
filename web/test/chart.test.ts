@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { areaPath, nearest, scale, spread, stepPath, tickLabel, ticks, timeLabel, timeTicks } from '../app/utils/chart';
 
@@ -28,10 +28,8 @@ describe('ticks', () => {
   });
 });
 
+// The expectations are in Madrid time, which the test script sets: chart.ts reads the zone when it loads.
 describe('time ticks', () => {
-  beforeAll(() => void vi.stubEnv('TZ', 'Europe/Madrid'));
-  afterAll(() => void vi.unstubAllEnvs());
-
   it('marks hours over a day, and the new day at midnight', () => {
     const labels = timeTicks(at('2026-12-22T18:20:00Z'), at('2026-12-23T18:20:00Z')).map(tickLabel);
     expect(labels).toEqual(['20:00', 'Dec 23', '04:00', '08:00', '12:00', '16:00']);
