@@ -67,7 +67,7 @@ function follow(play: Play) {
       plays: n + 1,
       staked: staked + play.stake,
       won: won + play.payout,
-      best: play.payout > (best?.payout ?? 0) ? play : best,
+      best: play.status === 'won' && play.payout > (best?.payout ?? 0) ? play : best,
     };
   }
   const racer = race.value?.cats.find(({ cat }) => cat.id === play.cat.id);
