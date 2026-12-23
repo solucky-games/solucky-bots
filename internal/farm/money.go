@@ -36,20 +36,14 @@ type money struct {
 	faucet int64           // When to ask the faucet again.
 }
 
-// StarterCost is about what a starter costs the farm, in lamports, or 0
-// while nobody knows the price of SOL.
-func (f *Farm) StarterCost() uint64 {
-	c := f.look()
-	if c.price.Price == 0 {
-		return 0
-	}
-	return reserve + purseRent + StarterChips/100*withRoom(c.price.Cost(100))
-}
-
-// CanGive reports whether the farm can afford another starter.
+// CanGive reports whether the farm can afford another starter. It cannot tell
+// while the price of SOL is unknown, or so unsure that Cost would divide by 0.
 func (f *Farm) CanGive() bool {
-	cost := f.StarterCost()
-	return cost > 0 && f.look().lamports >= cost+keep
+	c := f.look()
+	if c.price.Price <= c.price.Conf {
+		return false
+	}
+	return c.lamports >= reserve+purseRent+StarterChips/100*withRoom(c.price.Cost(100))+keep
 }
 
 // Lamports is what is in the farm's wallet.
