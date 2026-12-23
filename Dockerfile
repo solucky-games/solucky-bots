@@ -4,7 +4,8 @@
 FROM oven/bun:1.4.5-alpine AS site
 WORKDIR /src/web
 COPY web/package.json web/bun.lock ./
-RUN bun install --frozen-lockfile
+# Without the scripts: postinstall's `nuxt prepare` needs the source, and `nuxt generate` prepares anyway.
+RUN bun install --frozen-lockfile --ignore-scripts
 COPY web ./
 RUN bun run build
 
