@@ -65,7 +65,7 @@ const waiting = computed(() => {
             </template>
             <span class="sr-only">{{ props.play.status }}</span>
             <span class="text-sm" :class="props.play.status === 'won' ? 'font-semibold text-secondary' : 'text-muted'">
-              {{ signed(props.play.status === 'won' ? props.play.payout : -props.play.stake) }}
+              {{ signed(props.play.status === 'won' ? props.play.payout : props.play.payout - props.play.stake) }}
             </span>
           </span>
         </Transition>

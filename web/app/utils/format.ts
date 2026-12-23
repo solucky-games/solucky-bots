@@ -1,11 +1,11 @@
 import type { Game, Risk } from '~/utils/api';
 
 /** What the pages call each game and each kind of cat. */
-export const GAME_INFO: Record<Game, { name: string; icon: string; unit: string }> = {
-  roulette: { name: 'Roulette', icon: 'i-lucide-disc-3', unit: 'bet' },
-  hourly: { name: 'Hourly lottery', icon: 'i-lucide-clock', unit: 'ticket' },
-  daily: { name: 'Daily lottery', icon: 'i-lucide-sun', unit: 'ticket' },
-  guess: { name: 'Guess the number', icon: 'i-lucide-target', unit: 'guess' },
+export const GAME_INFO: Record<Game, { name: string; icon: string }> = {
+  roulette: { name: 'Roulette', icon: 'i-lucide-disc-3' },
+  hourly: { name: 'Hourly lottery', icon: 'i-lucide-clock' },
+  daily: { name: 'Daily lottery', icon: 'i-lucide-sun' },
+  guess: { name: 'Guess the number', icon: 'i-lucide-target' },
 };
 
 export const RISK_INFO: Record<
@@ -29,8 +29,8 @@ export const compact = (n: number) => (Math.abs(n) < 10_000 ? whole.format(n) : 
 /** `+120`, `−45`, `0`, with a real minus sign. */
 export const signed = (n: number) => (n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : '0');
 /** `+4.2%` from 0.042. */
-export function signedPercent(x: number, digits = 1): string {
-  const text = `${Math.abs(x * 100).toFixed(digits)}%`;
+export function signedPercent(x: number): string {
+  const text = `${Math.abs(x * 100).toFixed(1)}%`;
   return Number.parseFloat(text) === 0 ? text : `${x > 0 ? '+' : '−'}${text}`;
 }
 /** `◎1.234` from lamports. */

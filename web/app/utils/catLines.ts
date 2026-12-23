@@ -2,7 +2,6 @@ import type { CatTag, Risk } from './api';
 
 /** What cats say. Never a promise: the house has the edge, and even they know it. */
 const LINES = {
-  hello: ['Meow.', 'Oh. A human.', 'You may watch.', 'No autographs.', 'Mind the tail.'],
   won: ['I meant to do that.', "Beginner's luck. Again.", 'Tuna tonight!', 'Do not tell the house.'],
   lost: ['The table moved.', 'It was a practice bet.', 'The wheel hates cats.', 'I was not even looking.'],
   sleep: ['Zzz… ten on red… zzz…', 'Out of chips. Into naps.', 'Zzz… lucky seven… zzz…'],

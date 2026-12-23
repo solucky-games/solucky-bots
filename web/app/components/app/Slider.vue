@@ -4,21 +4,25 @@
  * words beside its name. A value between two of them (a cat can play every 7
  * minutes) stays as it is until the slider moves.
  */
-const props = defineProps<{ label: string; stops: readonly number[]; text: (value: number) => string; hint?: string }>();
+const props = defineProps<{
+  label: string;
+  stops: readonly number[];
+  text: (value: number) => string;
+  hint?: string;
+}>();
 const model = defineModel<number>({ required: true });
 const id = useId();
 
-const at = computed(() => {
-  const far = props.stops.map((stop) => Math.abs(stop - model.value));
-  return far.indexOf(Math.min(...far));
-});
+const at = computed(() => nearest(props.stops, model.value));
 </script>
 
 <template>
   <div>
     <div class="flex items-baseline justify-between gap-4 text-sm">
       <label :for="id" class="font-medium text-toned">{{ props.label }}</label>
-      <output :for="id" class="font-mono whitespace-nowrap text-highlighted tabular-nums">{{ props.text(model) }}</output>
+      <output :for="id" class="font-mono whitespace-nowrap text-highlighted tabular-nums">{{
+        props.text(model)
+      }}</output>
     </div>
     <input
       :id="id"
@@ -39,8 +43,8 @@ const at = computed(() => {
 <style scoped>
 .slider {
   --thumb: 1.5rem;
-  --fill: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 45%, transparent), var(--ui-primary)) no-repeat 0 / calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb)))
-    100%;
+  --fill: linear-gradient(90deg, color-mix(in oklab, var(--ui-primary) 45%, transparent), var(--ui-primary)) no-repeat
+    0 / calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb))) 100%;
   --knob: radial-gradient(var(--ui-primary) 26%, var(--ui-bg) 32%);
   display: block;
   width: 100%;

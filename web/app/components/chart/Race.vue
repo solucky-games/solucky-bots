@@ -35,7 +35,11 @@ const chart = computed(() => {
   const racers = cats
     .map(({ cat, points }) => {
       // What it won, it keeps until its next play: every line goes on to the present.
-      const all = [...points, { ...points.at(-1)!, t: end }].map(({ t, profit }) => ({ x: x(t), y: y(profit), profit }));
+      const all = [...points, { ...points.at(-1)!, t: end }].map(({ t, profit }) => ({
+        x: x(t),
+        y: y(profit),
+        profit,
+      }));
       return { cat, all, path: stepPath(all.map((p): XY => [p.x, p.y])), end: all.at(-1)!, lane: lanes.get(cat.id)! };
     })
     .sort((a, b) => a.end.y - b.end.y);
@@ -134,13 +138,13 @@ const spoken = computed(() =>
           <template v-for="(racer, i) in chart.racers" :key="racer.cat.id">
             <i
               v-if="here[i]"
-              class="dot"
+              class="dot size-2"
               :style="{ left: `${active}%`, top: `${here[i].y}%`, background: `var(--lane-${racer.lane})` }"
             />
           </template>
         </template>
 
-        <i class="curtain" />
+        <i class="curtain inset-x-0 -top-4 -bottom-2" />
 
         <input
           type="range"
@@ -241,30 +245,5 @@ figure {
   --lane-3: oklch(70% 0.14 80);
   --lane-4: oklch(55% 0.28 295);
   --lane-5: oklch(59% 0.18 40);
-}
-
-.dot {
-  position: absolute;
-  width: 0.5rem;
-  height: 0.5rem;
-  translate: -50% -50%;
-  border-radius: 9999px;
-  outline: 2px solid var(--ui-bg);
-}
-
-/* The race draws itself in, once: what covers it withdraws to the right. */
-.curtain {
-  position: absolute;
-  inset: -1rem 0 -0.5rem;
-  background: var(--ui-bg);
-  transform-origin: right;
-  animation: draw 1.4s var(--ease-out-expo) both;
-  pointer-events: none;
-}
-
-@keyframes draw {
-  to {
-    transform: scaleX(0);
-  }
 }
 </style>

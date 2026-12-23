@@ -149,11 +149,27 @@ func (f *Farm) choose(ctx context.Context, cat store.Cat, game chain.Kind, chips
 	if count < 1 {
 		return p, nil, nil
 	}
+	round, picked, keys := f.chain.Round(game, p.Period), []uint32{}, []solana.PublicKey{}
+	for int64(len(picked)) < count {
+		if n := uint32(f.rng.Int64N(int64(c.config.MaxNumber) + 1)); !slices.Contains(picked, n) {
+			picked, keys = append(picked, n), append(keys, f.chain.Ticket(round, n))
+		}
+	}
+	// The program skips a number someone holds, and does not charge for it. Those
+	// are left out, so the stake is what the chain takes. One taken in the moment
+	// before this lands still slips through, and reconcile mends the books.
+	held, err := f.chain.Accounts(ctx, keys...)
+	if err != nil {
+		return p, nil, err
+	}
 	tickets := []uint32{}
-	for int64(len(tickets)) < count {
-		if n := uint32(f.rng.Int64N(int64(c.config.MaxNumber) + 1)); !slices.Contains(tickets, n) {
+	for i, n := range picked {
+		if held[i] == nil {
 			tickets, p.Numbers = append(tickets, n), append(p.Numbers, int(n))
 		}
+	}
+	if count = int64(len(tickets)); count < 1 {
+		return p, nil, nil
 	}
 	p.Bet, p.Stake = fmt.Sprintf("%d tickets", count), count*price
 	if count == 1 {

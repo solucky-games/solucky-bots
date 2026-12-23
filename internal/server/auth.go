@@ -74,14 +74,17 @@ func (s *Server) site(c *gin.Context) *url.URL {
 	return &url.URL{Scheme: scheme, Host: c.Request.Host}
 }
 
+// signInLimit holds back a network that signs in too often.
+func (s *Server) signInLimit(c *gin.Context) {
+	if !s.limits.allow("sign-in "+c.ClientIP(), 6*time.Second, 20) {
+		refuse(c, http.StatusTooManyRequests, "Too many sign-ins from your network. Try again in a minute.")
+	}
+}
+
 // postNonce writes the text a wallet signs to sign in, in the Sign In With
 // Solana format, which wallets show as a sign-in. The same address gets the
 // same text while it is fresh.
 func (s *Server) postNonce(c *gin.Context) {
-	if !s.limits.allow("sign-in "+c.ClientIP(), 6*time.Second, 20) {
-		refuse(c, http.StatusTooManyRequests, "Too many sign-ins from your network. Try again in a minute.")
-		return
-	}
 	var body struct {
 		Address string `json:"address"`
 	}
@@ -130,10 +133,6 @@ Expiration Time: %s`, site.Host, body.Address, site.Scheme+"://"+site.Host, rand
 
 // postSession checks a wallet's signature of its text, and starts a session.
 func (s *Server) postSession(c *gin.Context) {
-	if !s.limits.allow("sign-in "+c.ClientIP(), 6*time.Second, 20) {
-		refuse(c, http.StatusTooManyRequests, "Too many sign-ins from your network. Try again in a minute.")
-		return
-	}
 	var body struct {
 		Address   string `json:"address"`
 		Signature string `json:"signature"`
@@ -181,11 +180,6 @@ func (s *Server) getSession(c *gin.Context) {
 		return
 	}
 	ctx, now := c.Request.Context(), s.farm.Now()
-	cats, _, err := s.store.CountCats(ctx, address, now)
-	if err != nil {
-		s.fail(c, err)
-		return
-	}
 	own, all, err := s.store.Starters(ctx, address, now)
 	if err != nil {
 		s.fail(c, err)
@@ -201,7 +195,7 @@ func (s *Server) getSession(c *gin.Context) {
 		texts = max(0, min(ownTexts-read, allTexts-allRead))
 	}
 	c.JSON(http.StatusOK, gin.H{
-		"address": address, "cats": cats, "starter": own < ownStarters && all < allStarters && s.farm.CanGive(), "texts": texts,
+		"address": address, "starter": own < ownStarters && all < allStarters && s.farm.CanGive(), "texts": texts,
 	})
 }
 

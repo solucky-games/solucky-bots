@@ -43,60 +43,21 @@ export default defineAppConfig({
         },
       ],
     },
-    card: {
-      slots: { root: 'rounded-3xl' },
-      variants: {
-        variant: {
-          outline: { root: 'bg-default ring-0 shadow-(--neu) divide-y divide-default' },
-        },
-      },
-    },
-    input: { slots: { base: 'rounded-xl' }, variants: { variant: { outline: sunken } } },
-    inputNumber: { slots: { base: 'rounded-xl' }, variants: { variant: { outline: sunken } } },
     select: {
       slots: { base: 'rounded-xl', content: floating },
       variants: { variant: { outline: sunken } },
-    },
-    selectMenu: {
-      slots: { base: 'rounded-xl', content: floating },
-      variants: { variant: { outline: sunken } },
-    },
-    tabs: {
-      variants: {
-        variant: {
-          pill: {
-            list: 'bg-default rounded-2xl shadow-(--neu-in-sm) p-1.5',
-            trigger: 'rounded-xl',
-            indicator: 'rounded-xl shadow-(--neu-sm)',
-          },
-        },
-      },
-      compoundVariants: [
-        {
-          color: 'neutral',
-          variant: 'pill',
-          class: { indicator: 'bg-default', trigger: 'data-[state=active]:text-highlighted' },
-        },
-      ],
-    },
-    accordion: {
-      slots: { item: 'border-default/60' },
     },
     // A switch's track is pressed into the page; its thumb stands out of it.
     switch: {
       slots: { base: 'shadow-(--neu-in-sm) data-[state=unchecked]:bg-default', thumb: 'shadow-(--neu-xs)' },
     },
-    badge: { slots: { base: 'rounded-md' } },
-    alert: { slots: { root: 'rounded-2xl' } },
     popover: { slots: { content: floating } },
     dropdownMenu: { slots: { content: floating } },
-    tooltip: { slots: { content: 'bg-default ring-0 shadow-(--neu-sm) rounded-lg' } },
     toast: { slots: { root: floating } },
     modal: {
       slots: { overlay: 'backdrop-blur-sm' },
       variants: { fullscreen: { false: { content: floating } } },
     },
-    slideover: { slots: { content: 'sm:ring-0 sm:shadow-(--neu-lg)' } },
     // An empty state is a well pressed into the page; its icon stands out of it.
     empty: {
       slots: { root: 'rounded-3xl', avatar: 'bg-default shadow-(--neu-xs)' },
@@ -104,9 +65,6 @@ export default defineAppConfig({
     },
     header: {
       slots: { root: 'line-lucky bg-default/80 backdrop-blur-xl border-b-0' },
-    },
-    pageSection: {
-      slots: { container: 'py-16 sm:py-20 lg:py-24', title: 'tracking-tight' },
     },
   },
 });

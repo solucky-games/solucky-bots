@@ -104,6 +104,10 @@ func TestABetCountsOnce(t *testing.T) {
 	if _, _, err := s.Settle(ctx, p, 980, 7, noon); err == nil {
 		t.Error("the same win counted twice")
 	}
+	// Back less than its stake, as a lottery ticket alone in its draw: a loss.
+	if p, cat = play(t, s, cat, noon+120, 6); cat.Chips != 1_466 || cat.Won != 986 || cat.Wins != 1 || p.Status != "lost" {
+		t.Errorf("after a part refund: %s %+v", p.Status, cat)
+	}
 	// A second bet in the same minute would join the first one on-chain.
 	if _, err := s.Start(ctx, Play{Cat: cat.Tag, Game: "roulette", Period: uint32(noon / 60), Stake: 10}, chain.Roulette, 0); err == nil {
 		t.Error("two bets in one minute")

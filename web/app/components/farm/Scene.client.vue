@@ -586,6 +586,7 @@ function start(element: HTMLElement) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer: WebGLRenderer;
   try {
+    if (!hasWebgl()) throw new Error('This browser has no WebGL.');
     renderer = new WebGLRenderer({ antialias: true, alpha: true });
   } catch {
     webgl.value = false;
@@ -1192,10 +1193,11 @@ onBeforeUnmount(() => {
       </ul>
     </template>
 
-    <!-- Without WebGL, the cats in their flat drawings. -->
+    <!-- Without WebGL, the cats in their flat drawings. On a wide screen the farm reaches under the page's
+         title, which the island stays clear of, so the drawings start where the title ends. -->
     <ul
       v-else
-      class="absolute inset-0 flex flex-wrap content-center justify-center gap-3 overflow-y-auto p-4"
+      class="absolute inset-0 flex flex-wrap content-center justify-center gap-3 overflow-y-auto p-4 lg:ps-[32%]"
       aria-label="The cats on the farm"
     >
       <li v-for="cat in shown" :key="cat.id">
@@ -1267,18 +1269,6 @@ onBeforeUnmount(() => {
   text-align: center;
   text-wrap: balance;
   pointer-events: none;
-}
-
-.say::after {
-  content: '';
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 50%;
-  width: 0.9rem;
-  height: 0.6rem;
-  translate: -50%;
-  background: inherit;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
 /* What a win paid, rising out of the cat. */

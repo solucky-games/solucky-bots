@@ -67,15 +67,14 @@ async function save() {
 }
 onBeforeUnmount(() => clearTimeout(soon));
 
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(props.cat.address);
-    toast.add({ title: 'Address copied', icon: 'i-lucide-check', color: 'success', duration: 2_000 });
-  } catch {
-    toast.add({ title: 'Your browser did not let us copy it', description: props.cat.address, color: 'warning' });
-  }
-}
-const faucet = computed(() => faucetUrl(farm.value?.cluster ?? 'devnet', props.cat.address));
+const copy = useCopy();
+// faucet.solana.com with the request filled in (its wallet, and ◎5, the faucet's largest preset), so the owner only
+// confirms it. The faucet does not serve localnet.
+const faucet = computed(() =>
+  farm.value?.cluster === 'localnet'
+    ? null
+    : `https://faucet.solana.com/?cluster=devnet&amount=5&walletAddress=${props.cat.address}`,
+);
 
 const retiring = ref(false);
 async function retire() {
@@ -159,7 +158,7 @@ async function retire() {
             variant="ghost"
             size="sm"
             aria-label="Copy its address"
-            @click="copy"
+            @click="copy(cat.address)"
           />
         </div>
         <p class="flex gap-2 text-sm text-pretty text-toned">

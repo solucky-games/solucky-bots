@@ -98,7 +98,6 @@ export interface Cat extends CatTag {
   /** The cat it was copied from. */
   parent: CatTag | null;
   about: string;
-  createdAt: number;
 }
 
 export interface CatPage extends Cat {
@@ -124,8 +123,6 @@ export interface Play {
   period: number;
   /** In words: `red`, `number 7`, `10 random numbers`, `ticket 12,345,678`. */
   bet: string;
-  /** The roulette numbers it covers, or its ticket's numbers. */
-  numbers: number[];
   stake: number;
   status: PlayStatus;
   payout: number;
@@ -138,11 +135,9 @@ export interface Play {
 }
 
 export interface Farm {
-  /** Cats that are not retired, those playing and those broke. */
+  /** Cats that are not retired, and those playing. */
   cats: number;
   playing: number;
-  broke: number;
-  owners: number;
   plays: number;
   staked: number;
   won: number;
@@ -150,7 +145,6 @@ export interface Farm {
   best: Play | null;
   /** The farm's own wallet. */
   address: string;
-  lamports: number;
   /** Why nobody is betting right now; empty when all is well. */
   halted: string;
   /** Free starters left today, and the chips in one. */
@@ -166,6 +160,12 @@ export interface Farm {
 }
 
 export type Range = '24h' | '7d' | '30d' | 'all';
+export const RANGES = [
+  { value: '24h', label: '24 hours' },
+  { value: '7d', label: '7 days' },
+  { value: '30d', label: '30 days' },
+  { value: 'all', label: 'All time' },
+] as const satisfies { value: Range; label: string }[];
 
 /** Up to 300 points, oldest first. `expected` is where the house's edge alone would have taken it. */
 export interface History {
@@ -196,7 +196,6 @@ export interface Race {
 export interface GameStats {
   game: Game;
   plays: number;
-  wins: number;
   staked: number;
   won: number;
   best: Play | null;
@@ -205,14 +204,13 @@ export interface GameStats {
   /** The smallest bet, or a ticket's price. */
   price: number;
   /** The latest draws the cats played in, newest first. */
-  draws: { period: number; number: number; at: number; cats: number; staked: number; won: number }[];
+  draws: { period: number; number: number; cats: number; staked: number; won: number }[];
   /** Up to 14 days, oldest first. */
   days: { t: number; staked: number; won: number }[];
 }
 
 export interface Session {
   address: string;
-  cats: number;
   /** A free starter is left for this wallet today. */
   starter: boolean;
   /** Texts it can still turn into strategies today. */
@@ -243,12 +241,12 @@ export function apiError(error: unknown): string {
   return data?.error || 'The farm did not answer. Try again in a moment.';
 }
 
-/**
+/*
  * GET  /api/farm                                    Farm
  * GET  /api/cats?owner=&limit=                      Cat[], the latest to play first
  * GET  /api/cats/:id                                CatPage
  * GET  /api/cats/:id/history?range=                 History
- * GET  /api/plays?cat=&game=&before=&limit=         Play[], newest first; `before` is a play's id
+ * GET  /api/plays?cat=&before=&limit=               Play[], newest first; `before` is a play's id
  * GET  /api/market?range=&game=&risk=&sort=         Market; sort is return, profit or wins
  * GET  /api/race?range=                             Race, five cats at most
  * GET  /api/games                                   GameStats[]
@@ -265,4 +263,3 @@ export function apiError(error: unknown): string {
  * POST /api/cats/:id/retire                         CatPage
  * Errors answer { error } with a 4xx or 5xx status.
  */
-export type ApiRoutes = never;

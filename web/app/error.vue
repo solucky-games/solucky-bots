@@ -17,8 +17,11 @@ const path = useRequestURL().pathname;
   <UApp>
     <NuxtLayout>
       <UContainer class="flex flex-col items-center gap-10 py-12 text-center sm:py-16">
-        <div class="poster rise relative w-72 rounded-xl px-6 pt-10 pb-6 shadow-(--neu-lg)" data-cat>
-          <i class="absolute top-3 left-1/2 size-4 -translate-x-1/2 rounded-full bg-primary shadow-(--neu-sm)" aria-hidden="true" />
+        <div class="rise relative w-72 -rotate-3 rounded-xl bg-default px-6 pt-10 pb-6 shadow-(--neu-lg)" data-cat>
+          <i
+            class="absolute top-3 left-1/2 size-4 -translate-x-1/2 rounded-full bg-primary shadow-(--neu-sm)"
+            aria-hidden="true"
+          />
           <p class="text-5xl font-bold tracking-[0.12em] text-lucky">{{ lost ? 'LOST' : 'OOPS' }}</p>
           <CatPortrait :cat="cat" :size="190" mood="sad" class="mx-auto mt-3" />
           <p class="kicker mt-3 text-[0.65rem]">{{ lost ? 'Last seen at' : 'Broke something at' }}</p>
@@ -61,10 +64,3 @@ const path = useRequestURL().pathname;
     </NuxtLayout>
   </UApp>
 </template>
-
-<style scoped>
-.poster {
-  background: var(--ui-bg);
-  rotate: -3deg;
-}
-</style>

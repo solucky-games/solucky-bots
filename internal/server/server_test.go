@@ -116,6 +116,32 @@ type seenCat struct {
 	Error        string
 }
 
+// A visitor who writes X-Real-IP is still one visitor, unless a proxy on this
+// machine wrote it.
+func TestRealIPFromThisMachineOnly(t *testing.T) {
+	server, _ := open(t)
+	signIn := func(from, realIP string) int {
+		request := httptest.NewRequest(http.MethodPost, "/api/session/nonce", nil)
+		request.RemoteAddr = from + ":4000"
+		request.Header.Set("X-Real-IP", realIP)
+		response := httptest.NewRecorder()
+		server.Config.Handler.ServeHTTP(response, request)
+		return response.Code
+	}
+	for i := range 21 { // The limit lets 20 through at once.
+		if code := signIn("127.0.0.1", "10.0.0."+strconv.Itoa(i)); code == http.StatusTooManyRequests {
+			t.Fatalf("a proxy here named visitor %d, but it was held back", i)
+		}
+	}
+	codes := []int{}
+	for i := range 21 {
+		codes = append(codes, signIn("203.0.113.7", "10.0.1."+strconv.Itoa(i)))
+	}
+	if codes[19] == http.StatusTooManyRequests || codes[20] != http.StatusTooManyRequests {
+		t.Fatalf("a stranger who named a new address each time got %v", codes)
+	}
+}
+
 func TestOwners(t *testing.T) {
 	server, _ := open(t)
 	alice, bob, stranger := newPerson(t, server), newPerson(t, server), newPerson(t, server)

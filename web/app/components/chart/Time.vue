@@ -205,10 +205,10 @@ const summary = computed(() => {
 
         <template v-if="active !== null">
           <i class="absolute inset-y-0 w-px -translate-x-1/2 bg-(--ui-text-toned)" :style="{ left: `${here.x}%` }" />
-          <i class="dot bg-(--ui-text-muted)" :style="{ left: `${here.x}%`, top: `${here.expectedY}%` }" />
+          <i class="dot size-2.5 bg-(--ui-text-muted)" :style="{ left: `${here.x}%`, top: `${here.expectedY}%` }" />
         </template>
-        <i class="dot bg-tertiary" :style="{ left: `${here.x}%`, top: `${here.y}%` }" />
-        <i class="curtain" />
+        <i class="dot size-2.5 bg-tertiary" :style="{ left: `${here.x}%`, top: `${here.y}%` }" />
+        <i class="curtain -top-4 -right-4 -bottom-2 left-0" />
 
         <input
           type="range"
@@ -237,30 +237,3 @@ const summary = computed(() => {
     </div>
   </figure>
 </template>
-
-<style scoped>
-.dot {
-  position: absolute;
-  width: 0.625rem;
-  height: 0.625rem;
-  translate: -50% -50%;
-  border-radius: 9999px;
-  outline: 2px solid var(--ui-bg);
-}
-
-/* The chart draws itself in, once: what covers it withdraws to the right. */
-.curtain {
-  position: absolute;
-  inset: -1rem -1rem -0.5rem 0;
-  background: var(--ui-bg);
-  transform-origin: right;
-  animation: draw 1.4s var(--ease-out-expo) both;
-  pointer-events: none;
-}
-
-@keyframes draw {
-  to {
-    transform: scaleX(0);
-  }
-}
-</style>

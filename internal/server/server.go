@@ -55,6 +55,8 @@ type Options struct {
 	PublicURL string
 	// Site is the built web app.
 	Site fs.FS
+	// Railway puts the site behind Railway's proxy, which sets X-Real-IP itself.
+	Railway bool
 }
 
 // Server answers the site's requests.
@@ -136,11 +138,16 @@ func New(db *store.Store, f *farm.Farm, writer *brain.Writer, opts Options, log 
 func (s *Server) Handler() http.Handler {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
-	// Who a request comes from, for the limits: Railway's proxy sets X-Real-IP
-	// itself. Without it, the connection's own address. Never X-Forwarded-For,
-	// which a visitor can write.
-	r.TrustedPlatform = "X-Real-IP"
-	if err := r.SetTrustedProxies(nil); err != nil {
+	// Who a request comes from, for the limits. Railway's proxy sets X-Real-IP
+	// itself. Elsewhere only a proxy on this machine may, and any other
+	// connection counts by its own address, since a visitor can write the
+	// header. Never X-Forwarded-For, for the same reason.
+	r.RemoteIPHeaders = []string{"X-Real-IP"}
+	proxies := []string{"127.0.0.0/8", "::1"}
+	if s.opts.Railway {
+		r.TrustedPlatform, proxies = "X-Real-IP", nil
+	}
+	if err := r.SetTrustedProxies(proxies); err != nil {
 		panic(err)
 	}
 	r.Use(gin.CustomRecovery(func(c *gin.Context, err any) {
@@ -166,8 +173,8 @@ func (s *Server) Handler() http.Handler {
 	api.GET("/names", s.getNames)
 	api.GET("/live", s.getLive)
 	api.GET("/session", s.getSession)
-	api.POST("/session/nonce", s.postNonce)
-	api.POST("/session", s.postSession)
+	api.POST("/session/nonce", s.signInLimit, s.postNonce)
+	api.POST("/session", s.signInLimit, s.postSession)
 	api.DELETE("/session", s.deleteSession)
 	api.POST("/strategies", s.postStrategy)
 	api.POST("/cats", s.postCat)
@@ -260,7 +267,6 @@ func (s *Server) getFarm(c *gin.Context) {
 	c.JSON(http.StatusOK, struct {
 		store.Totals
 		Address      string `json:"address"`
-		Lamports     uint64 `json:"lamports"`
 		Halted       string `json:"halted"`
 		StartersLeft int    `json:"startersLeft"`
 		StarterChips int    `json:"starterChips"`
@@ -268,7 +274,7 @@ func (s *Server) getFarm(c *gin.Context) {
 		Cluster      string `json:"cluster"`
 		Casino       string `json:"casino"`
 		MinPlays     int    `json:"minPlays"`
-	}{totals, s.farm.Address(), s.farm.Lamports(), s.farm.Halted(), left, farm.StarterChips, s.writer != nil, s.opts.Cluster, s.opts.Casino, minPlays})
+	}{totals, s.farm.Address(), s.farm.Halted(), left, farm.StarterChips, s.writer != nil, s.opts.Cluster, s.opts.Casino, minPlays})
 }
 
 func (s *Server) getCats(c *gin.Context) {
@@ -355,11 +361,7 @@ func game(c *gin.Context) (string, bool) {
 }
 
 func (s *Server) getPlays(c *gin.Context) {
-	name, ok := game(c)
-	if !ok {
-		return
-	}
-	plays, err := s.store.Plays(c.Request.Context(), number(c, "cat", 0, 1<<62), name, number(c, "before", 0, 1<<62), int(number(c, "limit", 30, 100)))
+	plays, err := s.store.Plays(c.Request.Context(), number(c, "cat", 0, 1<<62), number(c, "before", 0, 1<<62), int(number(c, "limit", 30, 100)))
 	if err != nil {
 		s.fail(c, err)
 		return
@@ -464,9 +466,6 @@ type draft struct {
 }
 
 func newDraft(strategy brain.Strategy, notes []string) draft {
-	if notes == nil {
-		notes = []string{} // Never null in JSON.
-	}
 	return draft{strategy, strategy.Risk(), strategy.About(), notes}
 }
 
@@ -480,7 +479,7 @@ func (s *Server) getPresets(c *gin.Context) {
 	}
 	presets := []preset{}
 	for _, p := range brain.Presets {
-		presets = append(presets, preset{newDraft(p.Strategy, nil), p.Name, p.Tagline, p.Alive, p.Profit})
+		presets = append(presets, preset{newDraft(p.Strategy, []string{}), p.Name, p.Tagline, p.Alive, p.Profit})
 	}
 	c.JSON(http.StatusOK, presets)
 }
@@ -628,7 +627,7 @@ func (s *Server) postCat(c *gin.Context) {
 			return
 		}
 	}
-	_, recent, err := s.store.CountCats(ctx, owner, now-3_600)
+	recent, err := s.store.CountCats(ctx, owner, now-3_600)
 	if err != nil {
 		s.fail(c, err)
 		return
@@ -764,14 +763,11 @@ func (s *Server) static(c *gin.Context) {
 	}
 	name := strings.TrimPrefix(path.Clean(c.Request.URL.Path), "/")
 	if info, err := fs.Stat(s.opts.Site, name); err != nil || info.IsDir() {
-		if path.Ext(name) != "" && name != "" {
+		if path.Ext(name) != "" {
 			c.Status(http.StatusNotFound)
 			return
 		}
 		name = "200.html" // The app's shell, for every page.
-		if _, err := fs.Stat(s.opts.Site, name); err != nil {
-			name = "index.html"
-		}
 	}
 	header := c.Writer.Header()
 	header.Set("Content-Security-Policy", s.csp)
