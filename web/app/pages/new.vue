@@ -387,8 +387,8 @@ const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
             {{ farm?.writer ? 'Or start from a type' : 'Start from a type' }}
           </h2>
           <p class="mt-1 text-sm text-pretty text-muted">
-            The odds come from a simulation: how many of many cats with 500 chips still played after 7 days, and how many
-            had won more than they lost. It is no promise. The house has the edge.
+            The odds come from a simulation: we let many cats with 500 chips play for 7 days and counted how many still
+            played and how many had won more than they lost. It is no promise. The house has the edge.
           </p>
         </div>
         <AppProblem v-if="presetsError" :error="presetsError" @retry="refreshPresets()" />
