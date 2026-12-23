@@ -1,0 +1,36 @@
+{
+  "name": "solucky-cats",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt generate",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "TZ=Europe/Madrid vitest run",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "1.2.161",
+    "@nuxt/ui": "4.13.1",
+    "@solana/kit": "8.6.0",
+    "@solana/kit-plugin-wallet": "0.23.0",
+    "nuxt": "4.7.0",
+    "tailwindcss": "4.3.5",
+    "three": "0.187.0",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.187.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.1",
+    "vue-tsc": "3.3.14"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 120,
+    "trailingComma": "all"
+  }
+}

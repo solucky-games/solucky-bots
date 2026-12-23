@@ -1,0 +1,9 @@
+node_modules/
+.nuxt/
+.output/
+web/dist/*
+!web/dist/robots.txt
+/data/
+.data/
+*.log
+.env
