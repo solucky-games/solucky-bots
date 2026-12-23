@@ -53,14 +53,14 @@ func (f *Farm) settle(ctx context.Context) error {
 	if accounts[0] == nil {
 		return errors.New("the cluster has no clock")
 	}
-	slot, _, err := chain.DecodeClock(accounts[0].Data)
+	slot, unix, err := chain.DecodeClock(accounts[0].Data)
 	if err != nil {
 		return err
 	}
 	var steps sync.WaitGroup
 	for i, r := range rounds {
 		steps.Go(func() {
-			if err := f.step(ctx, r, keys[i+1], accounts[i+1], slot); err != nil && ctx.Err() == nil {
+			if err := f.step(ctx, r, keys[i+1], accounts[i+1], slot, unix); err != nil && ctx.Err() == nil {
 				// Often another wallet took the same step first. The next turn sees it.
 				f.log.Warn("settle a round", "game", r.Game.String(), "period", r.Period, "err", err)
 			}
@@ -71,7 +71,7 @@ func (f *Farm) settle(ctx context.Context) error {
 }
 
 // step moves one round on.
-func (f *Farm) step(ctx context.Context, r store.Round, address solana.PublicKey, account *chain.Account, slot uint64) error {
+func (f *Farm) step(ctx context.Context, r store.Round, address solana.PublicKey, account *chain.Account, slot uint64, unix int64) error {
 	if account == nil {
 		return f.pruned(ctx, r, address)
 	}
@@ -82,6 +82,9 @@ func (f *Farm) step(ctx context.Context, r store.Round, address solana.PublicKey
 	}
 	switch round.Status {
 	case chain.Open:
+		if unix < (int64(r.Period)+1)*r.Game.Seconds() {
+			return nil // The cluster's clock runs a second or so behind ours, and the program goes by its own.
+		}
 		if r.Game == chain.Guess {
 			if done, err := f.missed(ctx, r, address, round); done || err != nil {
 				return err
