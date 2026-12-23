@@ -48,7 +48,7 @@ const {
 
 const over = ({ status }: Play) => status === 'won' || status === 'lost';
 
-const { online } = useLive((event) => {
+const { online, refused } = useLive((event) => {
   if (event.type === 'play') follow(event.play);
   if (event.type === 'cat') meet(event.cat);
 });
@@ -237,7 +237,7 @@ function unpick() {
           <h2 id="live" class="text-2xl font-light tracking-tight text-highlighted">Live from the tables</h2>
           <span class="flex items-center gap-2 text-xs" :class="online ? 'text-tertiary' : 'text-muted'">
             <span class="led-dot" :class="{ 'animate-breathe': online }" aria-hidden="true" />
-            {{ online ? 'Live' : 'Connecting…' }}
+            {{ online ? 'Live' : refused ? 'Not live: close a few tabs, then reload' : 'Connecting…' }}
           </span>
         </div>
         <AppProblem v-if="playsError" :error="playsError" @retry="refreshPlays()" />
