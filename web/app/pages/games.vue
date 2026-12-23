@@ -166,7 +166,7 @@ const tale = (game: Game, { period, cats, staked, won }: GameStats['draws'][numb
           </TransitionGroup>
           <table v-else class="w-full text-start font-mono text-xs tabular-nums">
             <thead>
-              <tr class="text-muted *:pb-2 *:font-normal">
+              <tr class="text-muted *:pb-2 *:font-normal *:not-first:ps-3">
                 <th scope="col" class="text-start">Draw</th>
                 <th scope="col" class="text-end">Number</th>
                 <th scope="col" class="text-end">Cats</th>
@@ -175,7 +175,7 @@ const tale = (game: Game, { period, cats, staked, won }: GameStats['draws'][numb
               </tr>
             </thead>
             <tbody class="text-toned">
-              <tr v-for="d in g.draws.slice(0, 6)" :key="`${d.period}:${d.number}`" class="*:py-1.5">
+              <tr v-for="d in g.draws.slice(0, 6)" :key="`${d.period}:${d.number}`" class="*:py-1.5 *:not-first:ps-3">
                 <th scope="row" class="text-start font-normal whitespace-nowrap">{{ roundName(g.game, d.period) }}</th>
                 <td class="text-end">{{ num(d.number) }}</td>
                 <td class="text-end">{{ num(d.cats) }}</td>

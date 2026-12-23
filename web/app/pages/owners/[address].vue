@@ -73,7 +73,7 @@ const totals = computed(() => {
     </div>
 
     <template v-else-if="cats.length">
-      <UiSurface class="rise grid grid-cols-2 gap-x-2 gap-y-5 p-5 sm:grid-cols-5" style="--rise: 1" aria-label="In all">
+      <UiSurface class="rise grid grid-cols-3 gap-x-2 gap-y-5 p-5 sm:grid-cols-5" style="--rise: 1" aria-label="In all">
         <UiStat v-for="total in totals" :key="total.label" v-bind="total" />
       </UiSurface>
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

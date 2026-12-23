@@ -199,7 +199,7 @@ function unpick() {
             as="aside"
             tabindex="-1"
             :aria-label="pickedCat.name"
-            class="absolute inset-x-3 bottom-3 z-10 flex gap-4 bg-default/90 p-4 outline-primary backdrop-blur-md focus-visible:outline-2 sm:inset-x-auto sm:end-6 sm:bottom-6 sm:w-96"
+            class="absolute! inset-x-3 bottom-3 z-10 flex gap-4 bg-default/90! p-4 outline-primary backdrop-blur-md focus-visible:outline-2 sm:inset-x-auto sm:end-6 sm:bottom-6 sm:w-96"
             @keydown.esc="unpick"
           >
             <CatPortrait :cat="pickedCat" :size="80" :mood="moodOf(pickedCat)" />
