@@ -1,0 +1,116 @@
+{
+  "buy_chips": {
+    "data": "dc15f94c943c53c0020068890900000000",
+    "accounts": [
+      "AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9 ws",
+      "CeQuG3XZAEcEhFCy47UybsaEXDLKqsjEgbG5CCWgLjW8 r",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w",
+      "Bt1e96QXrUNpGPWbD9UXDYht7a3UWUPjCWfkP3kb58kZ w",
+      "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE r",
+      "11111111111111111111111111111111 r"
+    ]
+  },
+  "sell_chips": {
+    "data": "93321452a8a76d6ef4010000000000000100000000000000",
+    "accounts": [
+      "AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9 ws",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w",
+      "Bt1e96QXrUNpGPWbD9UXDYht7a3UWUPjCWfkP3kb58kZ w",
+      "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE r"
+    ]
+  },
+  "place_bets": {
+    "data": "31830ed4d48fe0964027c90102000000aaaaaaaaaaaaaaaaaaaaaaaa0a0000001400000000000000010000000000000000000000000000000a000000000000000000",
+    "accounts": [
+      "AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9 ws",
+      "Bt1e96QXrUNpGPWbD9UXDYht7a3UWUPjCWfkP3kb58kZ w",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w",
+      "CeQuG3XZAEcEhFCy47UybsaEXDLKqsjEgbG5CCWgLjW8 r",
+      "AwnFSKpeia3ZLakjcGrahDTqTuRAvV2W6wKfYsH62PaE w",
+      "GBujVsiegeJZZJu5G9oLq3aUqPpJ7igXnnQjCtGJKzpK w",
+      "HphN8p5xFbWhXds4YfxHPq823b38mur3mfikRjDz8WSs w",
+      "FqXEZuNnLBEFmXHhW2GV29dRZcuicZ3wL6cdZuYad3aU w",
+      "11111111111111111111111111111111 r"
+    ]
+  },
+  "buy_tickets": {
+    "data": "30107a8918d6c63a02000000000200000007000000406f400100006400000000000000",
+    "accounts": [
+      "AKnL4NNf3DGWZJS6cPknBuEGnVsV4A4m5tgebLHaRSZ9 ws",
+      "Bt1e96QXrUNpGPWbD9UXDYht7a3UWUPjCWfkP3kb58kZ w",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w",
+      "CeQuG3XZAEcEhFCy47UybsaEXDLKqsjEgbG5CCWgLjW8 r",
+      "5NwBiPrupxU8Mbz9uHCH4deDwchVW3UvYG97rLDwGQ4U r",
+      "45LWQ3kibMXhsb3yKhLkN363KVDGSSHJVtzjzx3H6qig w",
+      "11111111111111111111111111111111 r",
+      "Bhkx3NeMeQ6uxt9zcdUtYuX63FpJzDSQh64DgDUcfiJS w",
+      "CkGR7ZpQTgAjy38yQ7qqR1GWxoi3BtoorMmWh1WJm5mM w"
+    ]
+  },
+  "close_round": {
+    "data": "950e5158e6e2ea25",
+    "accounts": [
+      "HphN8p5xFbWhXds4YfxHPq823b38mur3mfikRjDz8WSs w",
+      "SysvarS1otHashes111111111111111111111111111 r"
+    ]
+  },
+  "draw_round_roulette": {
+    "data": "c1622bceb3a8e387",
+    "accounts": [
+      "HphN8p5xFbWhXds4YfxHPq823b38mur3mfikRjDz8WSs w",
+      "AwnFSKpeia3ZLakjcGrahDTqTuRAvV2W6wKfYsH62PaE w",
+      "SysvarS1otHashes111111111111111111111111111 r",
+      "GBujVsiegeJZZJu5G9oLq3aUqPpJ7igXnnQjCtGJKzpK w"
+    ]
+  },
+  "draw_round_daily": {
+    "data": "c1622bceb3a8e387",
+    "accounts": [
+      "2fq9WNkc8x1A8WAyuuRxwm5GrRoX6EkFi9vzZGgf8cro w",
+      "3M7TacsksiTE7AmYBKXGDpCPWTgY9j73NkVQ5EPBDniA w",
+      "SysvarS1otHashes111111111111111111111111111 r",
+      "6yv7B7w4qEtTJXDtto2U3mYaCgZ1QxEsBZsBn9wFYnqW r"
+    ]
+  },
+  "claim_bet": {
+    "data": "3c3db9d7b477ae7e",
+    "accounts": [
+      "HphN8p5xFbWhXds4YfxHPq823b38mur3mfikRjDz8WSs w",
+      "FqXEZuNnLBEFmXHhW2GV29dRZcuicZ3wL6cdZuYad3aU w",
+      "Bt1e96QXrUNpGPWbD9UXDYht7a3UWUPjCWfkP3kb58kZ w",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w",
+      "GBujVsiegeJZZJu5G9oLq3aUqPpJ7igXnnQjCtGJKzpK w"
+    ]
+  },
+  "close_bet": {
+    "data": "b9ce0db8b06c8c6b",
+    "accounts": [
+      "HphN8p5xFbWhXds4YfxHPq823b38mur3mfikRjDz8WSs r",
+      "FqXEZuNnLBEFmXHhW2GV29dRZcuicZ3wL6cdZuYad3aU w",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w"
+    ]
+  },
+  "claim_prize": {
+    "data": "9de98b79f63eeaeb",
+    "accounts": [
+      "2fq9WNkc8x1A8WAyuuRxwm5GrRoX6EkFi9vzZGgf8cro w",
+      "DRrnTtrGVUH8hDD2vEMbxZ9gAyvW6f46Tcp7CmXRoZ7G r",
+      "Bt1e96QXrUNpGPWbD9UXDYht7a3UWUPjCWfkP3kb58kZ w"
+    ]
+  },
+  "close_ticket": {
+    "data": "42d172c54b1bb675",
+    "accounts": [
+      "2fq9WNkc8x1A8WAyuuRxwm5GrRoX6EkFi9vzZGgf8cro r",
+      "DRrnTtrGVUH8hDD2vEMbxZ9gAyvW6f46Tcp7CmXRoZ7G w",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w"
+    ]
+  },
+  "prune_round": {
+    "data": "e0f9ccb7e15e3417",
+    "accounts": [
+      "HphN8p5xFbWhXds4YfxHPq823b38mur3mfikRjDz8WSs w",
+      "5W7Xq3Py8NbsCcvSWDBVcix4ZErKxygmqPgcxWYtxe95 w"
+    ]
+  }
+}
