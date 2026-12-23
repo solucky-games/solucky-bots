@@ -40,7 +40,9 @@ export default defineNuxtConfig({
     devProxy: { '/api': { target: `${process.env.API_URL || 'http://127.0.0.1:8080'}/api`, changeOrigin: true } },
   },
 
-  icon: { clientBundle: { scan: true } },
+  // Every icon ships in the bundle: the CSP lets the page fetch nothing from other sites. The
+  // default scan skips .ts files, where the games and strategies name theirs.
+  icon: { clientBundle: { scan: { globInclude: ['**/*.{vue,ts}'] } } },
   ui: {
     experimental: { componentDetection: true },
     theme: { colors: ['primary', 'secondary', 'tertiary', 'success', 'info', 'warning', 'error'] },
