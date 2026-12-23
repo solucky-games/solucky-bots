@@ -248,7 +248,11 @@ async function letOut() {
       ...(parent.value && { parent: parent.value.id }),
       ...(start.value === 'told' && { instructions: words.value.trim() }),
     };
-    return $fetch<CatPage>('/api/cats', { method: 'POST', body });
+    return $fetch<CatPage>('/api/cats', { method: 'POST', body }).catch((error: FetchError) => {
+      // The free chips were refused: let the choice say why.
+      if (error.status === 409) void Promise.all([refreshSession(), refreshNuxtData('farm')]);
+      throw error;
+    });
   });
   if (!cat) return;
   born.value = cat;

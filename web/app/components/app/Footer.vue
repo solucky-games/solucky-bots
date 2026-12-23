@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Farm } from '~/utils/api';
 
-const { data: farm } = useFetch<Farm>('/api/farm', { key: 'farm' });
+const { data: farm } = useFetch<Farm>('/api/farm', { key: 'farm', dedupe: 'defer' });
 </script>
 
 <template>
