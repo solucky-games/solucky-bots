@@ -1,6 +1,9 @@
 import { createClient } from '@solana/kit';
 import { isWalletWarmingUp, walletWithoutSigner, type WalletState } from '@solana/kit-plugin-wallet';
 
+/** Where kit-plugin-wallet keeps the last connected wallet, as `name:address`. */
+const WALLET_STORAGE_KEY = 'solucky-cats:wallet';
+
 /**
  * The browser's Solana wallet, only to know who is visiting and to sign the
  * sign-in text: the site never asks for a transaction, so it needs no RPC.
@@ -17,9 +20,17 @@ const dropped = ref<string | null>(null);
 const DISCONNECT_TIMEOUT_MS = 3_000;
 
 type Wallet = WalletState['wallets'][number];
+type Connection = NonNullable<WalletState['connected']>;
+
+/** One wallet's account, as `name:address`, the way the storage key saves it. */
+const connectionKey = (connection: Connection) => `${connection.wallet.name}:${connection.account.address}`;
 
 export function useWallet() {
-  const connected = computed(() => visibleConnection(state.value, dropped.value));
+  // None while it is the one the visitor dropped.
+  const connected = computed(() => {
+    const connection = state.value.connected;
+    return connection && connectionKey(connection) !== dropped.value ? connection : null;
+  });
   return {
     /** The wallets in this browser, the recommended one first. */
     wallets: computed(() => recommendedFirst(state.value.wallets)),

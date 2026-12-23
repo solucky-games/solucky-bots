@@ -347,13 +347,10 @@ func (s *Store) plays(ctx context.Context, where string, args ...any) ([]Play, e
 }
 
 // Plays lists plays, the newest first. Zero values leave a filter out.
-func (s *Store) Plays(ctx context.Context, cat int64, game string, before int64, limit int) ([]Play, error) {
+func (s *Store) Plays(ctx context.Context, cat, before int64, limit int) ([]Play, error) {
 	where, args := "WHERE true", []any{}
 	if cat != 0 {
 		where, args = where+" AND p.cat_id = ?", append(args, cat)
-	}
-	if game != "" {
-		where, args = where+" AND p.game = ?", append(args, game)
 	}
 	if before != 0 {
 		where, args = where+" AND p.id < ?", append(args, before)
@@ -430,7 +427,7 @@ func (s *Store) Fail(ctx context.Context, p Play) (Play, error) {
 func (s *Store) Settle(ctx context.Context, p Play, payout, drawn, at int64) (play Play, cat Cat, err error) {
 	p.Status, p.Payout, p.Drawn, p.SettledAt = "lost", payout, drawn, at
 	won := 0
-	if payout > 0 {
+	if payout > p.Stake { // A win comes out ahead: alone in a lottery draw, a cat gets back only part of its ticket.
 		p.Status, won = "won", 1
 	}
 	err = s.tx(ctx, func(tx *sql.Tx) error {
@@ -443,7 +440,7 @@ func (s *Store) Settle(ctx context.Context, p Play, payout, drawn, at int64) (pl
 			return cmp.Or(err, fmt.Errorf("play %d was not open", p.ID))
 		}
 		_, err = tx.ExecContext(ctx, `UPDATE cats SET plays = plays + 1, wins = wins + ?, staked = staked + ?, won = won + ?, best = max(best, ?),
-			chips = chips - ? + ? WHERE id = ?`, won, p.Stake, payout, payout, p.Stake, payout, p.Cat.ID)
+			chips = chips - ? + ? WHERE id = ?`, won, p.Stake, payout, int64(won)*payout, p.Stake, payout, p.Cat.ID)
 		if err != nil {
 			return err
 		}

@@ -867,8 +867,21 @@ export function roomLight(renderer: WebGLRenderer, scene: Scene, intensity: numb
   renderer.domElement.addEventListener('webglcontextrestored', surround);
 }
 
+let canDraw: boolean | undefined;
+
+/** Whether the browser has WebGL 2, which three.js needs. Asked first, three.js would log errors on the way to failing. */
+export function hasWebgl() {
+  if (canDraw === undefined) {
+    const probe = document.createElement('canvas').getContext('webgl2');
+    probe?.getExtension('WEBGL_lose_context')?.loseContext(); // Browsers allow a few contexts at once.
+    canDraw = !!probe;
+  }
+  return canDraw;
+}
+
 /** A studio for one cat at a time: its renderer, its light and its camera. Throws without WebGL. */
 export function catStudio() {
+  if (!hasWebgl()) throw new Error('This browser has no WebGL.');
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.toneMapping = NeutralToneMapping;
   const scene = new Scene();

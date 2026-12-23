@@ -40,12 +40,7 @@ const (
 )
 
 type Round struct {
-	Kind        Kind
-	Period      uint32
-	Status      Status
-	TicketPrice uint64
-	// Tickets sold, or calls that staked on a roulette round.
-	Count uint32
+	Status Status
 	// TargetSlot draws the round once it has passed.
 	TargetSlot uint64
 	// Guess tickets with a lower index have already missed.
@@ -62,8 +57,7 @@ func DecodeRound(data []byte) (r Round, err error) {
 		return r, err
 	}
 	return Round{
-		Kind: Kind(data[8]), Period: u32(data[9:]), Status: Status(data[13]), TicketPrice: u64(data[14:]), Count: u32(data[28:]),
-		TargetSlot: u64(data[72:]), Checked: u32(data[80:]), DrawnNumber: u32(data[160:]), WinningIndex: u32(data[164:]),
+		Status: Status(data[13]), TargetSlot: u64(data[72:]), Checked: u32(data[80:]), DrawnNumber: u32(data[160:]), WinningIndex: u32(data[164:]),
 		WinningNumber: u32(data[168:]), Winner: solana.PublicKeyFromBytes(data[172:204]), Payout: u64(data[206:]),
 	}, nil
 }
@@ -72,8 +66,7 @@ func DecodeRound(data []byte) (r Round, err error) {
 type Bet struct {
 	Owner solana.PublicKey
 	// Wins is what each number pays.
-	Wins   [100]uint64
-	Staked uint64
+	Wins [100]uint64
 }
 
 func DecodeBet(data []byte) (b Bet, err error) {
@@ -84,7 +77,6 @@ func DecodeBet(data []byte) (b Bet, err error) {
 	for n := range b.Wins {
 		b.Wins[n] = u64(data[74+8*n:])
 	}
-	b.Staked = u64(data[874:])
 	return b, nil
 }
 

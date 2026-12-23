@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS plays (
   last_valid INTEGER NOT NULL                      -- the last block height it can land at
 );
 -- SQLite only uses a partial index for a query that repeats its condition word for word.
-CREATE INDEX IF NOT EXISTS plays_cat ON plays (cat_id);
+DROP INDEX IF EXISTS plays_cat; -- plays_cat_settled covers it.
 CREATE INDEX IF NOT EXISTS plays_cat_settled ON plays (cat_id, settled_at);
 CREATE INDEX IF NOT EXISTS plays_pending ON plays (status, game, period) WHERE settled_at = 0;
 CREATE INDEX IF NOT EXISTS plays_settled ON plays (settled_at, cat_id, game, stake, payout) WHERE settled_at > 0;

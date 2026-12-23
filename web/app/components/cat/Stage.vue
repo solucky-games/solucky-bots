@@ -218,7 +218,7 @@ function onKey(event: KeyboardEvent) {
       <span
         v-if="line"
         :key="line"
-        class="bubble max-w-72 rounded-2xl bg-elevated px-4 py-2.5 text-center text-sm text-balance text-highlighted shadow-(--neu-sm)"
+        class="say relative max-w-72 rounded-2xl bg-elevated px-4 py-2.5 text-center text-sm text-balance text-highlighted shadow-(--neu-sm)"
         >{{ line }}</span
       >
     </p>
@@ -226,22 +226,9 @@ function onKey(event: KeyboardEvent) {
 </template>
 
 <style scoped>
-.bubble {
-  position: relative;
-}
-.bubble::after {
-  content: '';
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 50%;
-  width: 0.9rem;
-  height: 0.6rem;
-  translate: -50%;
-  background: inherit;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
+/* Its own pop: this one also rises, where the farm's keeps its `translate`, which places it over a cat. */
 @media (prefers-reduced-motion: no-preference) {
-  .bubble {
+  .say {
     animation: pop 0.35s var(--ease-spring);
   }
 }

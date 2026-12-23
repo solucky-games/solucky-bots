@@ -80,6 +80,7 @@ func run(log *slog.Logger) error {
 	}
 	srv, err := server.New(db, f, writer, server.Options{
 		Cluster: client.Cluster, Casino: cmp.Or(os.Getenv("CASINO_URL"), "https://devnet.solucky.me"), PublicURL: publicURL(), Site: web.Site,
+		Railway: os.Getenv("RAILWAY_ENVIRONMENT_ID") != "",
 	}, log)
 	if err != nil {
 		return err
