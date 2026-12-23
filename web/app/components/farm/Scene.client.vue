@@ -1193,10 +1193,11 @@ onBeforeUnmount(() => {
       </ul>
     </template>
 
-    <!-- Without WebGL, the cats in their flat drawings. -->
+    <!-- Without WebGL, the cats in their flat drawings. On a wide screen the farm reaches under the page's
+         title, which the island stays clear of, so the drawings start where the title ends. -->
     <ul
       v-else
-      class="absolute inset-0 flex flex-wrap content-center justify-center gap-3 overflow-y-auto p-4"
+      class="absolute inset-0 flex flex-wrap content-center justify-center gap-3 overflow-y-auto p-4 lg:ps-[32%]"
       aria-label="The cats on the farm"
     >
       <li v-for="cat in shown" :key="cat.id">
