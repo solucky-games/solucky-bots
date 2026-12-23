@@ -55,6 +55,8 @@ type Options struct {
 	PublicURL string
 	// Site is the built web app.
 	Site fs.FS
+	// Railway puts the site behind Railway's proxy, which sets X-Real-IP itself.
+	Railway bool
 }
 
 // Server answers the site's requests.
@@ -136,11 +138,16 @@ func New(db *store.Store, f *farm.Farm, writer *brain.Writer, opts Options, log 
 func (s *Server) Handler() http.Handler {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
-	// Who a request comes from, for the limits: Railway's proxy sets X-Real-IP
-	// itself. Without it, the connection's own address. Never X-Forwarded-For,
-	// which a visitor can write.
-	r.TrustedPlatform = "X-Real-IP"
-	if err := r.SetTrustedProxies(nil); err != nil {
+	// Who a request comes from, for the limits. Railway's proxy sets X-Real-IP
+	// itself. Elsewhere only a proxy on this machine may, and any other
+	// connection counts by its own address, since a visitor can write the
+	// header. Never X-Forwarded-For, for the same reason.
+	r.RemoteIPHeaders = []string{"X-Real-IP"}
+	proxies := []string{"127.0.0.0/8", "::1"}
+	if s.opts.Railway {
+		r.TrustedPlatform, proxies = "X-Real-IP", nil
+	}
+	if err := r.SetTrustedProxies(proxies); err != nil {
 		panic(err)
 	}
 	r.Use(gin.CustomRecovery(func(c *gin.Context, err any) {
