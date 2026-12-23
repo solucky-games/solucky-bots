@@ -171,6 +171,13 @@ func (c *Client) find(ctx context.Context, size int, filters ...any) (accounts [
 	return accounts, err
 }
 
+// Airdrop asks the cluster's faucet for test SOL. A local validator gives
+// it, and so do some RPC providers; devnet's own faucet is closed.
+func (c *Client) Airdrop(ctx context.Context, to solana.PublicKey, lamports uint64) error {
+	var signature string
+	return c.call(ctx, &signature, "requestAirdrop", to, lamports)
+}
+
 // Logs returns the logs of the latest transactions that touched an address
 // and took effect, the newest first.
 func (c *Client) Logs(ctx context.Context, address solana.PublicKey, limit int) (logs [][]string, err error) {

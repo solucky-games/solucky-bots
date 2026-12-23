@@ -24,6 +24,8 @@ const (
 	keep = 50_000_000
 	// smallest is what an account that does not exist yet must receive.
 	smallest = 890_880
+	// Below airdropBelow, the farm asks the cluster's faucet for airdropSize.
+	airdropBelow, airdropSize = 2_000_000_000, 1_000_000_000
 )
 
 // money is what the loop that moves chips remembers between two turns.
@@ -31,6 +33,7 @@ type money struct {
 	housed bool
 	cursor int64           // The last cat whose wallet it looked at.
 	retry  map[int64]int64 // When to try a cat again, after a failure.
+	faucet int64           // When to ask the faucet again.
 }
 
 // StarterCost is about what a starter costs the farm, in lamports, or 0
@@ -59,6 +62,7 @@ func withRoom(lamports uint64) uint64 { return lamports * 101 / 100 }
 // chips, and cashes in the ones that retire. One at a time, so no cat ever
 // has two transfers on their way.
 func (f *Farm) moveChips(ctx context.Context, houseCats int) error {
+	f.airdrop(ctx)
 	if err := f.house(ctx, houseCats); err != nil {
 		return err
 	}
@@ -79,6 +83,23 @@ func (f *Farm) moveChips(ctx context.Context, houseCats int) error {
 		}
 	}
 	return f.deposits(ctx)
+}
+
+// airdrop tops the farm's wallet up from the cluster's faucet: that SOL
+// becomes every new cat's starter. While the faucet says no, it asks once an
+// hour, and someone has to send SOL by hand.
+func (f *Farm) airdrop(ctx context.Context) {
+	now := f.Now()
+	if f.look().lamports >= airdropBelow || now < f.bank.faucet {
+		return
+	}
+	if err := f.chain.Airdrop(ctx, f.wallet.PublicKey(), airdropSize); err != nil {
+		f.bank.faucet = now + 3_600
+		f.log.Warn("the faucet gave no SOL: send some to the farm's wallet", "address", f.Address(), "err", err)
+		return
+	}
+	f.bank.faucet = now + 60 // Time for it to land, and show in a read.
+	f.log.Info("the faucet sent SOL", "lamports", airdropSize)
 }
 
 func (f *Farm) halted(reason halt) bool {
