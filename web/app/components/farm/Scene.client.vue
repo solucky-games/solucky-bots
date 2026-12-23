@@ -586,6 +586,7 @@ function start(element: HTMLElement) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer: WebGLRenderer;
   try {
+    if (!hasWebgl()) throw new Error('This browser has no WebGL.');
     renderer = new WebGLRenderer({ antialias: true, alpha: true });
   } catch {
     webgl.value = false;
