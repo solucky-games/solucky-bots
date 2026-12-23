@@ -81,7 +81,12 @@ const totals = computed(() => {
       </ul>
     </template>
 
-    <UiSurface v-else hero class="rise grid items-center gap-6 p-6 sm:grid-cols-[16rem_minmax(0,1fr)] sm:p-10" style="--rise: 1">
+    <UiSurface
+      v-else
+      hero
+      class="rise grid items-center gap-6 p-6 sm:grid-cols-[16rem_minmax(0,1fr)] sm:p-10"
+      style="--rise: 1"
+    >
       <div class="h-56"><CatStage :cat="{ id: 0, name: 'A stray', seed: 1_969, risk: 'alley' }" mood="sleep" /></div>
       <div class="space-y-4">
         <h2 class="text-2xl font-light tracking-tight text-highlighted">

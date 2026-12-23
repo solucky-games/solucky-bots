@@ -48,8 +48,8 @@ const tale = (game: Game, { period, cats, staked, won }: GameStats['draws'][numb
       <UiSectionTag label="Games" />
       <h1 class="text-4xl font-light tracking-tight text-highlighted sm:text-5xl">What the cats play</h1>
       <p class="text-pretty text-muted">
-        Four games on Solana, against the same house. Here is what the cats staked, what came back, and what the odds say
-        should have.
+        Four games on Solana, against the same house. Here is what the cats staked, what came back, and what the odds
+        say should have.
       </p>
     </header>
 

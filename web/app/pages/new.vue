@@ -22,7 +22,11 @@ const overlay = useOverlay();
 const { address, wallets, ready: walletsReady, canSignMessage } = useWallet();
 const { session, signedIn, signIn, refresh: refreshSession } = useSession();
 const { data: farm } = useFetch<Farm>('/api/farm', { key: 'farm' });
-const { data: presets, error: presetsError, refresh: refreshPresets } = useFetch<Preset[]>('/api/presets', { key: 'presets' });
+const {
+  data: presets,
+  error: presetsError,
+  refresh: refreshPresets,
+} = useFetch<Preset[]>('/api/presets', { key: 'presets' });
 
 // The visitor's own words, kept for this tab: neither an error nor a reload loses them.
 const MOST = 600;
@@ -70,7 +74,9 @@ const randomSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 const seed = ref(randomSeed());
 const names = ref<{ seed: number; name: string }[]>([]);
 async function moreNames() {
-  names.value.push(...(await $fetch<{ seed: number; name: string }[]>('/api/names', { query: { n: 12 } }).catch(() => [])));
+  names.value.push(
+    ...(await $fetch<{ seed: number; name: string }[]>('/api/names', { query: { n: 12 } }).catch(() => [])),
+  );
 }
 void moreNames();
 function anotherName() {
@@ -169,7 +175,9 @@ const CHIPS = computed(() => [
     value: 'starter' as const,
     icon: 'i-lucide-gift',
     label: `${num(farm.value?.starterChips ?? 0)} chips from the farm`,
-    about: noStarter.value || `A welcome gift, one a day for each wallet. The farm has ${farm.value?.startersLeft ?? 0} left today.`,
+    about:
+      noStarter.value ||
+      `A welcome gift, one a day for each wallet. The farm has ${farm.value?.startersLeft ?? 0} left today.`,
   },
   {
     value: 'own' as const,
@@ -208,7 +216,8 @@ async function act<T>(what: 'words' | 'out', ask: () => Promise<T>): Promise<T |
   } catch (error) {
     if (mine !== turn) return;
     if ((error as Error).name === 'FetchError') problem.value = apiError(error);
-    else if (canSignMessage.value) problem.value = 'Your wallet did not sign, so nothing happened. Try again when you are ready.';
+    else if (canSignMessage.value)
+      problem.value = 'Your wallet did not sign, so nothing happened. Try again when you are ready.';
     else problem.value = 'This wallet cannot sign a text, which is how the farm knows a cat is yours. Try another one.';
   } finally {
     if (mine === turn) giveUp();
@@ -302,7 +311,11 @@ const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
     <template v-if="!start">
       <header class="rise max-w-2xl space-y-3">
         <UiSectionTag label="Create" />
-        <h1 ref="heading" tabindex="-1" class="text-4xl font-light tracking-tight text-highlighted outline-none sm:text-5xl">
+        <h1
+          ref="heading"
+          tabindex="-1"
+          class="text-4xl font-light tracking-tight text-highlighted outline-none sm:text-5xl"
+        >
           Make a cat
         </h1>
         <p class="text-pretty text-muted">
@@ -346,7 +359,13 @@ const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
             size="xl"
             block
             icon="i-lucide-wand-sparkles"
-            :label="busy === 'words' ? (signing ? 'Look at your wallet' : READING[beat % READING.length]) : 'Turn it into a cat'"
+            :label="
+              busy === 'words'
+                ? signing
+                  ? 'Look at your wallet'
+                  : READING[beat % READING.length]
+                : 'Turn it into a cat'
+            "
             :loading="busy === 'words'"
             :disabled="signedIn && !session!.texts"
             class="bg-lucky font-medium text-white shadow-(--neu-accent) hover:opacity-95 active:shadow-(--neu-in-sm)"
@@ -426,7 +445,10 @@ const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
         </ul>
         <p class="text-sm text-muted">
           Fancy one that is out there already?
-          <NuxtLink to="/market" class="rounded-sm text-primary underline-offset-4 outline-primary hover:underline focus-visible:outline-2">
+          <NuxtLink
+            to="/market"
+            class="rounded-sm text-primary underline-offset-4 outline-primary hover:underline focus-visible:outline-2"
+          >
             Copy a cat from the market</NuxtLink
           >.
         </p>
@@ -435,16 +457,36 @@ const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
 
     <!-- The review. -->
     <template v-else>
-      <UButton to="/new" label="Start again" icon="i-lucide-arrow-left" color="neutral" variant="ghost" class="-ms-2.5" />
+      <UButton
+        to="/new"
+        label="Start again"
+        icon="i-lucide-arrow-left"
+        color="neutral"
+        variant="ghost"
+        class="-ms-2.5"
+      />
       <h1 v-if="!draft" ref="heading" tabindex="-1" class="sr-only">Make a cat</h1>
-      <AppProblem v-if="!draft && (problem || presetsError)" :error="{ data: { error: problem } }" @retry="begin(start)" />
-      <div v-else-if="!draft" class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" role="status" aria-label="Loading">
+      <AppProblem
+        v-if="!draft && (problem || presetsError)"
+        :error="{ data: { error: problem } }"
+        @retry="begin(start)"
+      />
+      <div
+        v-else-if="!draft"
+        class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        role="status"
+        aria-label="Loading"
+      >
         <USkeleton class="h-128 rounded-2xl" />
         <USkeleton class="h-128 rounded-2xl" />
       </div>
 
       <div v-else class="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <UiSurface hero class="rise p-5 sm:p-6 lg:sticky lg:top-[calc(var(--ui-header-height)+1.5rem)]" aria-label="Your cat">
+        <UiSurface
+          hero
+          class="rise p-5 sm:p-6 lg:sticky lg:top-[calc(var(--ui-header-height)+1.5rem)]"
+          aria-label="Your cat"
+        >
           <div class="h-64 sm:h-80 lg:h-[min(20rem,38dvh)]"><CatStage :cat="cat" /></div>
           <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
             <h1 ref="heading" tabindex="-1" class="text-3xl font-light tracking-tight text-highlighted outline-none">
@@ -453,12 +495,30 @@ const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
             <CatRisk :risk="draft.risk" />
           </div>
           <div class="mt-4 grid grid-cols-2 gap-3">
-            <UButton label="Another look" icon="i-lucide-dices" color="neutral" variant="outline" block @click="seed = randomSeed()" />
-            <UButton label="Another name" icon="i-lucide-tag" color="neutral" variant="outline" block @click="anotherName" />
+            <UButton
+              label="Another look"
+              icon="i-lucide-dices"
+              color="neutral"
+              variant="outline"
+              block
+              @click="seed = randomSeed()"
+            />
+            <UButton
+              label="Another name"
+              icon="i-lucide-tag"
+              color="neutral"
+              variant="outline"
+              block
+              @click="anotherName"
+            />
           </div>
           <div class="mt-5 min-h-24" :aria-busy="stale">
             <h2 class="kicker text-[0.65rem]">What its page will say</h2>
-            <p class="mt-1.5 text-pretty text-toned transition-opacity" :class="{ 'opacity-50': stale }" aria-live="polite">
+            <p
+              class="mt-1.5 text-pretty text-toned transition-opacity"
+              :class="{ 'opacity-50': stale }"
+              aria-live="polite"
+            >
               {{ draft.about }}
             </p>
           </div>
@@ -563,7 +623,11 @@ const CONFETTI = Array.from({ length: 48 }, (_, i) => ({
             {{ born.name }} is <span class="text-lucky">out!</span>
           </p>
           <p class="text-pretty text-muted">
-            {{ born.chips ? `It has ${num(born.chips)} chips and big plans.` : 'It has big plans, and waits for its first chips.' }}
+            {{
+              born.chips
+                ? `It has ${num(born.chips)} chips and big plans.`
+                : 'It has big plans, and waits for its first chips.'
+            }}
           </p>
           <UButton
             size="xl"
